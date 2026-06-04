@@ -1,0 +1,278 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <!-- <ion-buttons slot="start">
+      <ion-back-button
+        text="Back"
+        defaultHref="/wheelendinspection/details">
+      </ion-back-button>
+    </ion-buttons> -->
+    <ion-title mode="ios">Basic Questionnaire</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form [formGroup]="questionsForm">
+
+  <ion-item lines="none">
+    <ion-label>1. Hubcap area appears clean?<span class="star">*</span></ion-label>
+  </ion-item>
+  <ion-row>
+  <ion-col size="6" style="margin-top: 12px;">
+    <ion-item
+      lines="none"
+      class="checkbox-row"
+      (click)="selectYesNo('hubcapClean', true)">
+
+      <ion-checkbox
+        mode="md"
+        class="custom-check"
+        [checked]="questionsForm.get('hubcapClean')?.value === true">
+      </ion-checkbox>
+
+      <ion-label class="label-lines">Yes</ion-label>
+    </ion-item>
+  </ion-col>
+
+  <ion-col size="6" style="margin-top: 12px;">
+    <ion-item
+      lines="none"
+      class="checkbox-row"
+      (click)="selectYesNo('hubcapClean', false)">
+
+      <ion-checkbox
+        mode="md"
+        class="custom-check"
+        [checked]="questionsForm.get('hubcapClean')?.value === false">
+      </ion-checkbox>
+
+      <ion-label class="label-lines">No</ion-label>
+    </ion-item>
+  </ion-col>
+
+</ion-row>
+
+
+<ion-note color="danger"
+  *ngIf="questionsForm.get('hubcapClean')?.touched &&
+         questionsForm.get('hubcapClean')?.invalid">
+  Selection required
+</ion-note>
+
+    <!-- 2. Torque Reading -->
+    <ion-item>
+      <ion-label position="floating">
+        2. Wheel end torque reading (ft lbs)<span class="star">*</span>
+      </ion-label>
+      <ion-input
+        type="number"
+        placeholder="Max 999"
+        formControlName="torqueReading">
+      </ion-input>
+    </ion-item>
+
+    <ion-note color="danger"
+      *ngIf="questionsForm.get('torqueReading')?.hasError('max')">
+      Max value is 999
+    </ion-note>
+    <ion-note color="danger" *ngIf="questionsForm.get('torqueReading')?.hasError('twoDecimal')">
+    Only up to 2 decimal places allowed
+    </ion-note>
+   
+    <ion-item>
+  <ion-label position="floating">
+    3.Wheel End Play (inches)<span class="star">*</span>
+    <ion-text color="medium">
+      (range in thousandths of inches – EX:0.001 – 0.005)
+    </ion-text>
+  </ion-label>
+
+  <ion-input
+    type="number"
+    inputmode="decimal"
+    step="0.001"
+    formControlName="wheelEndPlay">
+  </ion-input>
+</ion-item>
+
+<ion-note color="danger" *ngIf="questionsForm.get('wheelEndPlay')?.errors">
+
+  <p *ngIf="questionsForm.get('wheelEndPlay')?.hasError('outOfRange')">
+    Value must be between 0.001 and 0.005 inches
+  </p>
+
+  <p *ngIf="questionsForm.get('wheelEndPlay')?.hasError('decimalLimit')">
+    Maximum 3 decimal places allowed
+  </p>
+
+</ion-note>
+
+
+    <!-- 3. Comments -->
+    <ion-item>
+      <ion-label position="floating">
+        4. Comments<span class="star">*</span>
+      </ion-label>
+      <ion-textarea
+        rows="4"
+        formControlName="comments"
+        placeholder="max 3000 characters...">
+      </ion-textarea>
+    </ion-item>
+
+    <ion-note color="medium" style="margin-left: 20px;">
+      {{ questionsForm.get('comments')?.value?.length || 0 }} / 3000
+    </ion-note>
+
+    <ion-note color="danger"
+      *ngIf="questionsForm.get('comments')?.touched && questionsForm.get('comments')?.invalid && questionsForm.get('comments')?.errors?.whitespace">
+      max 3000 characters
+    </ion-note>
+
+    <!-- 4. Photos -->
+    <ion-item lines="none" class="capture-row">
+  <ion-label>
+   5. Click Icon to Capture the Picture<span class="star">*</span>
+  </ion-label>
+
+  <div class="icon-group">
+    <!-- Gallery -->
+    <ion-icon
+      name="attach-outline"
+      class="action-icon"
+      (click)="pickFromGallery()">
+    </ion-icon>
+
+    <!-- Camera (Image) -->
+    <ion-icon
+      name="camera"
+      class="action-icon"
+      (click)="captureImage()">
+    </ion-icon>
+
+    <!-- Video -->
+    <!-- <ion-icon
+      name="videocam"
+      class="action-icon video"
+      (click)="captureVideo()">
+    </ion-icon> -->
+  </div>
+</ion-item>
+
+    <ion-note color="medium" style="margin-left: 20px;">
+      Images captured: {{ images.length }} (Minimum 3 pictures)
+    </ion-note>
+
+    <!-- <ion-note color="danger" *ngIf="images.length < 3" style="text-align: justify;">
+      Minimum 3 images required
+    </ion-note> -->
+    <ion-note color="danger" *ngIf="images.length >5">
+      Maximum 5 images allowed
+    </ion-note>
+
+<ion-row>
+  <ion-col size="6" *ngFor="let img of imageLists;let i=index;"  >
+    <div class="image-container">
+      <ion-icon class="image-delete-icon" *ngIf="img.url != '' " name="close-circle-outline"  (click)="delete_img_alert(i)"></ion-icon> 
+      <img  class="upload_img"  *ngIf="img.url != '' "   [src]="img.url" />
+    </div>
+  </ion-col>
+</ion-row>
+
+
+    <!-- 5. Passed Inspection -->
+    <ion-item lines="none" class="ion-margin-top">
+      <ion-label>6. Passed Inspection?<span class="star">*</span></ion-label>
+    </ion-item>
+
+    <ion-grid>
+      <ion-row>
+        <ion-col size="6">
+          <ion-item lines="none" (click)="selectPassed(true)">
+            <ion-checkbox
+              slot="start"
+               class="custom-check"
+              [checked]="questionsForm.value.passedInspection === true">
+            </ion-checkbox>
+            <ion-label>YES</ion-label>
+          </ion-item>
+        </ion-col>
+
+        <ion-col size="6">
+          <ion-item lines="none" (click)="selectPassed(false)">
+            <ion-checkbox
+              slot="start"
+               class="custom-check"
+              [checked]="questionsForm.value.passedInspection === false">
+            </ion-checkbox>
+            <ion-label>NO</ion-label>
+          </ion-item>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+    <ion-note color="danger"
+      *ngIf="questionsForm.get('passedInspection')?.touched && questionsForm.get('passedInspection')?.invalid">
+      Selection required
+    </ion-note>
+
+    <!-- 6. Signature -->
+    <ion-label class="ion-margin-top" style="margin-left: 20px;margin-top: 20px;">7. Signature<span class="star">*</span></ion-label>
+
+    <!-- <div class="signature-container">
+      <signature-pad
+        [options]="signaturePadOptions"
+        (onBlur)="drawComplete()">
+      </signature-pad>
+    </div> -->
+    <div class="signature-pad" style="margin-left: 20px;">
+    <div>
+      <div class="sign-text">Sign in the box below</div>
+      <canvas class="signature-pad-canvas" #sPad width="700" height="400" style="touch-action: none;" ></canvas>
+    
+    </div>
+    
+  </div>
+<ion-row class="ion-margin-top">
+   <ion-col size="1"></ion-col>
+  <ion-col size="4">
+    <ion-button
+  size="small"
+  color="danger"
+  expand="block"
+  (click)="clearSignature()">
+  Clear Signature
+</ion-button>
+   </ion-col>
+<ion-col size="8" class="ion-text-end">
+    <ion-note color="danger"
+      *ngIf="questionsForm.get('signature')?.touched && questionsForm.get('signature')?.invalid
+      || questionsForm.submitted">
+      Signature is required
+    </ion-note>
+    </ion-col>
+</ion-row>
+  </form>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <ion-grid>
+      <ion-row>
+        <ion-col size="3">
+           <ion-button expand="block" class="sigin-button" type="button" (click)="exit()">
+            Exit
+          </ion-button>
+        </ion-col>
+
+        <ion-col size="9">
+          <ion-button
+            expand="block"
+            class="sigin-button"
+            (click)="submitFinal()">
+            Submit Inspection
+          </ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-toolbar>
+</ion-footer>

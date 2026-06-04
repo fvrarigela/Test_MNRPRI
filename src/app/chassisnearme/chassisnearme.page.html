@@ -1,0 +1,171 @@
+<ion-header >
+  <ion-toolbar color="primary" >
+  
+    <ion-buttons slot="start">
+      <ion-back-button class="button-native"  text="{{ 'back' | translate }}" defaultHref="/tabsModule/tabs/home"></ion-back-button>
+   </ion-buttons>
+
+    <ion-title mode="ios" >
+     Chassis Near Me
+    </ion-title>
+    
+    <!-- 
+      <ion-buttons slot="end">
+        <ion-button style="font-size: 30px;" shape="round" size="small" fill="clear"  >
+          <ion-icon  name="bulb-outline"  style="font-size: x-large" ></ion-icon>
+        </ion-button>
+      </ion-buttons>  -->
+    
+  </ion-toolbar>
+
+</ion-header>
+
+<ion-content>
+  <div  style="background-color: #ffff; border-radius: 8px;margin: 10px;">
+    <form [formGroup]="chassisnearme_form" autocomplete="off" (ngSubmit)="chassisnearmedata(chassisnearme_form)">
+    <ion-radio-group value="RD"  >
+        
+    
+      <ion-row>
+        <!-- <ion-col  size-md="4"  style="margin-top: 25px;" class="ion-no-padding">
+          <ion-item lines="none">
+            <ion-label>{{'invoicedate' | translate}}</ion-label>
+            <ion-radio  slot="start" mode="md" value="IV"  (click)="radioGroupChange('IV')"></ion-radio>
+          </ion-item>
+        </ion-col> -->
+        <ion-col size-md="4" style="margin-top: 25px;" class="ion-no-padding">
+          <div>
+          <ion-item lines="none">
+            <ion-label>{{'repairdate' | translate}}</ion-label>
+            <ion-radio mode="md"  slot="start" value="RD"   (click)="radioGroupChange('RD')"></ion-radio>
+          </ion-item>
+        </div>
+        </ion-col>
+
+        <ion-col  size-md="4" >
+            <ion-item>
+              <ion-label position="floating">{{days_type}}</ion-label>
+              <ion-select interface="popover" formControlName="days">
+                <ion-select-option value="0">ALL</ion-select-option>
+                <ion-select-option value="5"> 5</ion-select-option>
+                <ion-select-option value="15">15</ion-select-option>
+                <ion-select-option value="30">30</ion-select-option>
+                <ion-select-option value="60">60</ion-select-option>
+                <ion-select-option value="90">90</ion-select-option>
+              </ion-select>
+            </ion-item>
+        </ion-col>
+
+        
+        
+      </ion-row>
+
+    <ion-row>
+
+      <ion-col size-md="6">
+        <ion-item>
+            <ion-label position="floating">Miles</ion-label>
+            <ion-select interface="popover" formControlName="miles" >
+                <ion-select-option value="1">1</ion-select-option>
+                <ion-select-option value="5">5</ion-select-option>
+                <ion-select-option value="10">10</ion-select-option>
+                <ion-select-option value="50">50</ion-select-option>
+            </ion-select>
+        </ion-item>
+      </ion-col>
+      <ion-col  size-md="6">
+        <div   style="margin-top: 10px;">
+           <ion-button [disabled]="chassisnearme_form.invalid" expand="block" class="sigin-button"  type="submit">Filter</ion-button>
+        </div>
+      </ion-col>
+    </ion-row>
+     
+    </ion-radio-group>
+  
+    </form>
+
+
+  
+  </div>
+
+  <div  style="background-color: #ffff; border-radius: 8px;margin: 10px;">
+    <ngx-datatable 
+        class="material"
+        [columnMode]="ColumnMode.force"
+        [headerHeight]="50"
+        [footerHeight]="50"
+        [rowHeight]="50"
+        [scrollbarH]="true"
+        [rows]="rows"
+        [limit]="5"  
+        [sorts]="[{prop: 'Chassis ID', dir: 'desc'}]">
+   <ngx-datatable-column [sortable]="false"  [width]="50"   [frozenLeft]="true">
+          <ng-template let-row="row"    ngx-datatable-cell-template>
+            <ion-icon  name="navigate-circle-outline" class="icon_style"  (click)="testnavigator(row)"></ion-icon>&nbsp; &nbsp;
+            
+          </ng-template>
+    </ngx-datatable-column>
+
+    <ngx-datatable-column name="Chassis" prop="Chassis ID"  [width]="150" [frozenLeft]="true">
+      <ng-template let-row="row" ngx-datatable-cell-template>
+        <a (click)="chassis_num(row['Chassis ID'])"> {{row['Chassis ID']}}</a>
+      </ng-template>
+    </ngx-datatable-column>
+
+    <ngx-datatable-column name="Location" prop="Location"  [width]="350">
+      <ng-template let-row="row" ngx-datatable-cell-template>
+        {{row['Location']}}
+      </ng-template>
+    </ngx-datatable-column>
+
+    <ngx-datatable-column name="Address" prop="Address"  [width]="200">
+      <ng-template let-row="row" ngx-datatable-cell-template>
+        {{row['Address']}}
+      </ng-template>
+    </ngx-datatable-column>
+
+    <ngx-datatable-column name="City" prop="City" [width]="150">
+      <ng-template let-row="row" ngx-datatable-cell-template>
+        {{row['City']}}
+      </ng-template>
+    </ngx-datatable-column>
+
+    <ngx-datatable-column name="Last wo Date" prop="Last WO Date" >
+      <ng-template let-row="row" ngx-datatable-cell-template>
+        {{row['Last WO Date']}}
+      </ng-template>
+    </ngx-datatable-column>
+
+    <ngx-datatable-column name="Miles" prop="Miles" >
+      <ng-template let-row="row" ngx-datatable-cell-template>
+        {{row['Miles']}}
+      </ng-template>
+    </ngx-datatable-column>
+
+    </ngx-datatable>
+
+  </div>
+<!-- <div   >
+  <div  #map id="map" style="position : relative ; overflow:  hidden ; height : 500px;padding:100px; "></div>
+</div> -->
+<div  style="background-color: #ffff; border-radius: 8px;margin: 10px;">
+    <ion-row>
+      <ion-col>
+        <agm-map  #AgmMap [latitude]="latitude" [longitude]="longitude" [zoom]="zoom" [fitBounds]="true">
+            <agm-marker *ngFor="let marker of rows" 
+               [latitude]="marker['Lat ID']"
+               [longitude]="marker['Long ID']" 
+               [agmFitBounds]="true" 
+               [iconUrl]="labelOptions">
+              <agm-info-window [disableAutoPan]="true" [isOpen]="true"  [latitude]="marker['Lat ID']" [longitude]="marker['Long ID']">
+                <strong>{{marker['Chassis ID']}}</strong>
+              </agm-info-window>
+
+          </agm-marker>
+            
+            
+        </agm-map>
+      </ion-col>
+    </ion-row>
+</div>
+</ion-content>

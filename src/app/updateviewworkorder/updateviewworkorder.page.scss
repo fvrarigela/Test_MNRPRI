@@ -1,0 +1,61 @@
+.container {
+    background: #fff;
+    padding: 0.5rem 2rem;
+    border-radius: 8px;
+    margin: 10px;
+  }
+  
+
+
+  .error
+  {
+    color: red;
+    font-size: 11px;
+  }
+
+ 
+
+  ion-content{
+    --background:#f4f5f8;
+    // --background:#e1e2e6;
+     }
+
+ .load_ft_list{
+      width: 700px;
+      height:auto;
+      max-height:200px; 
+      overflow: auto;
+      position: absolute;
+      z-index: 10000;
+      border-color: transparent;
+      // border-color: red;
+      border-style: solid;
+      /* top, right, bottom, left - just like margin and padding */
+      border-width: 0 2px 2px 2px;
+      border-radius: 0px 0px 5px 5px;
+      box-shadow: 0px 2px 5px 0px rgba(157,173,157,0.75);
+     -webkit-box-shadow: 0px 2px 5px 0px rgba(157,173,157,0.75);
+     -moz-box-shadow: 0px 2px 5px 0px rgba(157,173,157,0.75);
+     border-radius: 5px;
+     
+    }
+
+    .add-comment-btn {
+  height: 80px;            // match ion-select height
+  --padding-start: 0;
+  --padding-end: 0;
+}
+
+.add-comment-btn ion-icon {
+  font-size: 62px;         // make icon bigger
+  color: var(--ion-color-danger);
+}
+
+.add-btn-col {
+  display: flex;
+  align-items: center;     // vertical center
+  justify-content: center; // horizontal center
+}
+
+
+   

@@ -1,0 +1,522 @@
+<ion-header>
+  <ion-toolbar color="primary" >
+  
+    <ion-buttons slot="start">
+      <ion-back-button  class="button-native"  text="{{ 'back' | translate }}" defaultHref="/tabsModule/tabs/home"></ion-back-button>
+   </ion-buttons>
+
+    <ion-title mode="ios">
+      {{ 'siteattributes' | translate }}
+    </ion-title>
+  </ion-toolbar>
+
+</ion-header>
+
+<ion-content class="ion-padding" *ngIf="SiteAttributeQues.length>0">
+  <form [formGroup]="siteattributesform" autocomplete="off" (ngSubmit)="insertsiteattribute(siteattributesform)">
+      <ion-row>
+        <ion-col class="text_front ion-no-padding" >
+          Facility Manager : {{username}}
+        </ion-col>
+        <ion-col class="text_front ion-no-padding" >
+          Date of Inspection : {{currentdate}}
+        </ion-col>
+      </ion-row>
+      <h1 class="heading_style">{{SiteAttributeQues[0]['Heading']}}</h1>
+      <ion-row>
+        <ion-col class="text_front" size="1">
+        <div  class="ion-padding-end text_front" style="margin-top: 18px;">1) </div> 
+        </ion-col>
+        <ion-col class="ion-no-padding">
+
+          <ion-item>
+            <ion-label position="floating">{{SiteAttributeQues[0]['Question']}}</ion-label>
+            <ion-input #input type="text"  style="text-transform:uppercase" formControlName="question1" value="" placeholder="Search Vendor"  (keyup)="getfiltervendor($event)" ></ion-input>
+          </ion-item>
+        
+          <ion-list  *ngIf="isDrp_Dwn_Enable" class="load_ft_list">
+            <ion-item *ngFor="let item of vendor_filter"   (click)="chooseItem(item)" >
+                {{ item['Result Name'] }}
+            </ion-item>
+          </ion-list>
+           
+        </ion-col>
+      </ion-row>
+      <ion-row>
+        <ion-col class="ion-padding-top text_front"   size="1">
+          2)
+        </ion-col>
+        <ion-col class="ion-padding-top text_front"  >
+          {{SiteAttributeQues[1]['Question']}} :
+        
+          <ion-list>
+            <ion-radio-group formControlName="question2"  >
+              <ion-item  lines="none">
+                <ion-label>Pool</ion-label>
+                <ion-radio slot="start" mode="md" value="P"></ion-radio>
+              </ion-item>
+          
+              <ion-item  lines="none">
+                <ion-label>Retail</ion-label>
+                <ion-radio slot="start" mode="md" value="R"></ion-radio>
+              </ion-item>
+          
+              <ion-item  lines="none">
+                <ion-label>Pool and Retail</ion-label>
+                <ion-radio slot="start" mode="md" value="PR"></ion-radio>
+              </ion-item>
+            </ion-radio-group>
+          </ion-list>
+         
+    
+        </ion-col>
+      </ion-row>
+
+      <ion-row>
+        <ion-col class="ion-padding-top text_front"   size="1">
+          3)
+        </ion-col>
+        <ion-col class="ion-padding-top text_front"  >
+          {{SiteAttributeQues[2]['Question']}}
+          <ion-list>
+            <ion-radio-group formControlName="question3">
+              <ion-item  lines="none">
+                <ion-label>Yes</ion-label>
+                <ion-radio slot="start" mode="md" value="Y"></ion-radio>
+              </ion-item>
+          
+              <ion-item  lines="none">
+                <ion-label>No</ion-label>
+                <ion-radio slot="start" mode="md" value="N"></ion-radio>
+              </ion-item>
+          
+              
+            </ion-radio-group>
+          </ion-list>
+        </ion-col>
+      </ion-row>
+
+      <ion-row>
+        <ion-col class="ion-padding-top text_front"   size="1">
+          4)
+        </ion-col>
+        <ion-col class="ion-padding-top text_front"  >
+          {{SiteAttributeQues[3]['Question']}}
+          <ion-list>
+            <ion-radio-group formControlName="question4">
+              <ion-item  lines="none">
+                <ion-label>Yes</ion-label>
+                <ion-radio slot="start" mode="md" value="Y"></ion-radio>
+              </ion-item>
+          
+              <ion-item  lines="none">
+                <ion-label>No</ion-label>
+                <ion-radio slot="start" mode="md" value="N"></ion-radio>
+              </ion-item>
+          
+              
+            </ion-radio-group>
+          </ion-list>
+        </ion-col>
+      </ion-row>
+      <h1 class="heading_style"> {{SiteAttributeQues[4]['Heading']}}</h1>
+
+      <ion-row>
+        <ion-col class="ion-padding-top text_front"   size="1">
+          5)
+        </ion-col>
+        <ion-col class="ion-padding-top text_front"  >
+          {{SiteAttributeQues[4]['Question']}}
+          <ion-list>
+            <ion-radio-group formControlName="question5">
+              <ion-item  lines="none">
+                <ion-label>Yes - EDI Report</ion-label>
+                <ion-radio slot="start" mode="md" value="E"></ion-radio>
+              </ion-item>
+          
+              <ion-item  lines="none">
+                <ion-label>Yes - Manual Report</ion-label>
+                <ion-radio slot="start" mode="md" value="M"></ion-radio>
+              </ion-item>
+
+              <ion-item  lines="none">
+                <ion-label>No</ion-label>
+                <ion-radio slot="start" mode="md" value="N"></ion-radio>
+              </ion-item>
+          
+              
+            </ion-radio-group>
+          </ion-list>
+        </ion-col>
+      </ion-row>
+      <h1 class="heading_style">{{SiteAttributeQues[5]['Heading']}}</h1>
+      <ion-row>
+        <ion-col class="ion-padding-top text_front"   size="1">
+          6)
+        </ion-col>
+        <ion-col class="ion-padding-top text_front"  >
+          {{SiteAttributeQues[5]['Question']}}
+          
+      <!-- <ionic-rating-component
+      activeColor = "#ff0000"
+      defaultColor = "#aaaaaa"
+      readonly = "false"
+      (ratingChanged)="onRatingChange($event,6)"
+      [formControl]="siteattributesform.controls['question6']"
+       >
+      </ionic-rating-component> -->
+        </ion-col>
+      </ion-row>
+
+      <ion-row>
+        <ion-col class="ion-padding-top text_front"   size="1">
+          7)
+        </ion-col>
+        <ion-col class="ion-padding-top text_front"  >
+          {{SiteAttributeQues[6]['Question']}}
+          <ion-item>
+            <ion-label position="floating">Comments</ion-label>
+            <ion-textarea rows="2" formControlName="question7_comment" clearOnEdit="true" cols="20" placeholder="Enter Comments..."></ion-textarea>
+          </ion-item>
+          <ion-item >
+            <!-- formControlName="question7_chassis_pic" -->
+            <ion-label position="floating">{{'Click Icon to Capture the Picture' |  translate}}</ion-label>
+            <ion-input [disabled]="disable_camera"   type="text"     placeholder="" ></ion-input>
+            <div  item-right (click)="Captureimage(1)">
+              <ion-icon  name="camera" class="create-load-input-icon"></ion-icon>
+            </div>
+          </ion-item>
+        <div style="padding-top:10px;"> (if possible, please provide a picture of the shop room)<br><span style="color:red ;">*</span> Allow 5 pictures</div> 
+          
+        </ion-col>
+      </ion-row>
+      <ion-row>
+        <ion-col class="ion-padding-top text_front"   size="1">
+          8)
+        </ion-col>
+        <ion-col class="ion-padding-top text_front"  >
+          {{SiteAttributeQues[7]['Question']}}
+                
+      <ionic-rating-component
+       activeColor = "#ff0000"
+       defaultColor = "#aaaaaa"
+       readonly = "false"
+       (ratingChanged)="onRatingChange($event,8)"
+       [formControl]="siteattributesform.controls['question8']"
+       >
+    </ionic-rating-component>
+        </ion-col>
+      </ion-row>
+      <ion-row>
+        <ion-col class="ion-padding-top text_front"   size="1">
+          9)
+        </ion-col>
+        <ion-col class="ion-padding-top text_front"  >
+          {{SiteAttributeQues[4]['Question']}}
+          <ion-item>
+            <ion-label position="floating">Comments</ion-label>
+            <ion-textarea rows="2" formControlName="question9" clearOnEdit="true" cols="20" placeholder="Enter Comments..."></ion-textarea>
+          </ion-item>
+        </ion-col>
+      </ion-row>
+      <ion-row>
+        <ion-col class="ion-padding-top text_front"   size="1">
+          10)
+        </ion-col>
+        <ion-col class="ion-padding-top text_front"  >
+          {{SiteAttributeQues[9]['Question']}}
+                
+      <ionic-rating-component
+      activeColor = "#ff0000"
+      defaultColor = "#aaaaaa"
+      readonly = "false"
+      (ratingChanged)="onRatingChange($event,10)"
+      [formControl]="siteattributesform.controls['question10']" >
+  </ionic-rating-component>
+        </ion-col>
+      </ion-row>
+      <ion-row>
+        <ion-col class="ion-padding-top text_front"   size="1">
+          11)
+        </ion-col>
+        <ion-col class="ion-padding-top text_front"  >
+          {{SiteAttributeQues[10]['Question']}}
+          <ion-item>
+            <ion-label position="floating">Comments</ion-label>
+            <ion-textarea rows="2" formControlName="question11" clearOnEdit="true" cols="20" placeholder="Enter Comments..."></ion-textarea>
+          </ion-item>
+        </ion-col>
+      </ion-row>
+      <ion-row>
+        <ion-col class="ion-padding-top text_front"   size="1">
+          12)
+        </ion-col>
+        <ion-col class="ion-padding-top text_front"  >
+          {{SiteAttributeQues[11]['Question']}}
+          <ion-list>
+            <ion-radio-group formControlName="question12">
+              <ion-item  lines="none">
+                <ion-label>Yes</ion-label>
+                <ion-radio slot="start" mode="md" value="Y"></ion-radio>
+              </ion-item>
+          
+              <ion-item  lines="none">
+                <ion-label>No</ion-label>
+                <ion-radio slot="start" mode="md" value="N"></ion-radio>
+              </ion-item>
+
+          
+              
+            </ion-radio-group>
+          </ion-list>
+        </ion-col>
+      </ion-row>
+
+
+      <ion-row>
+        <ion-col class="ion-padding-top text_front"   size="1">
+          13)
+        </ion-col>
+        <ion-col class="ion-padding-top text_front"  >
+          {{SiteAttributeQues[12]['Question']}}
+                
+            <ionic-rating-component 
+                activeColor = "#ff0000"
+                defaultColor = "#aaaaaa"
+                readonly = "false"
+                (ratingChanged)="onRatingChange($event,13)"
+                [formControl]="siteattributesform.controls['question13']">
+           </ionic-rating-component>
+        </ion-col>
+      </ion-row>
+      <ion-row>
+        <ion-col class="ion-padding-top text_front"   size="1">
+          14)
+        </ion-col>
+        <ion-col class="ion-padding-top text_front"  >
+          {{SiteAttributeQues[13]['Question']}}
+          <ion-item>
+            <ion-label position="floating">Comments</ion-label>
+            <ion-textarea rows="2" formControlName="question14" clearOnEdit="true" cols="20" placeholder="Enter Comments..."></ion-textarea>
+          </ion-item>
+        </ion-col>
+      </ion-row>
+      <ion-row>
+        <ion-col class="ion-padding-top text_front"   size="1">
+          15)
+        </ion-col>
+        <ion-col class="ion-padding-top text_front"  >
+          {{SiteAttributeQues[14]['Question']}}
+          <ion-list>
+            <ion-radio-group formControlName="question15">
+              <ion-item  lines="none">
+                <ion-label>Yes</ion-label>
+                <ion-radio slot="start" mode="md" value="Y"></ion-radio>
+              </ion-item>
+          
+              <ion-item  lines="none">
+                <ion-label>No</ion-label>
+                <ion-radio slot="start" mode="md" value="N"></ion-radio>
+              </ion-item>
+
+          
+              
+            </ion-radio-group>
+          </ion-list>
+        </ion-col>
+      </ion-row>
+
+      <ion-row>
+        <ion-col class="ion-padding-top text_front"   size="1">
+          16)
+        </ion-col>
+        <ion-col class="ion-padding-top text_front"  >
+          {{SiteAttributeQues[15]['Question']}}
+          <ion-list>
+            <ion-radio-group formControlName="question16">
+              <ion-item  lines="none">
+                <ion-label>Yes</ion-label>
+                <ion-radio slot="start" mode="md" value="Y"></ion-radio>
+              </ion-item>
+          
+              <ion-item  lines="none">
+                <ion-label>No</ion-label>
+                <ion-radio slot="start" mode="md" value="N"></ion-radio>
+              </ion-item>
+
+          
+              
+            </ion-radio-group>
+          </ion-list>
+        </ion-col>
+      </ion-row>
+
+      <ion-row>
+        <ion-col class="ion-padding-top text_front"   size="1">
+          17)
+        </ion-col>
+        <ion-col class="ion-padding-top text_front"  >
+          {{SiteAttributeQues[16]['Question']}}
+          <ion-list>
+            <ion-radio-group formControlName="question17">
+              <ion-item  lines="none">
+                <ion-label>Yes</ion-label>
+                <ion-radio slot="start" mode="md" value="Y"></ion-radio>
+              </ion-item>
+          
+              <ion-item  lines="none">
+                <ion-label>No</ion-label>
+                <ion-radio slot="start" mode="md" value="N"></ion-radio>
+              </ion-item>
+
+          
+              
+            </ion-radio-group>
+          </ion-list>
+        </ion-col>
+      </ion-row>
+    <h1 class="heading_style"> {{SiteAttributeQues[17]['Heading']}}</h1>
+    
+    <ion-row>
+      <ion-col class="ion-padding-top text_front"   size="1">
+        18)
+      </ion-col>
+      <ion-col class="ion-padding-top text_front"  >
+        {{SiteAttributeQues[17]['Question']}}
+        <ion-list>
+          <ion-radio-group formControlName="question18">
+            <ion-item  lines="none">
+              <ion-label>Yes</ion-label>
+              <ion-radio slot="start" mode="md" value="Y"></ion-radio>
+            </ion-item>
+        
+            <ion-item  lines="none">
+              <ion-label>No</ion-label>
+              <ion-radio slot="start" mode="md" value="N"></ion-radio>
+            </ion-item>
+
+            <ion-item  lines="none">
+              <ion-label>NA</ion-label>
+              <ion-radio slot="start" mode="md" value="NA"></ion-radio>
+            </ion-item>
+        
+            
+          </ion-radio-group>
+        </ion-list>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col class="ion-padding-top text_front"   size="1">
+        19)
+      </ion-col>
+      <ion-col class="ion-padding-top text_front"  >
+        {{SiteAttributeQues[18]['Question']}}
+        <ion-list>
+          <ion-radio-group formControlName="question19">
+            <ion-item  lines="none">
+              <ion-label>Yes</ion-label>
+              <ion-radio slot="start" mode="md" value="Y"></ion-radio>
+            </ion-item>
+        
+            <ion-item  lines="none">
+              <ion-label>No</ion-label>
+              <ion-radio slot="start" mode="md" value="N"></ion-radio>
+            </ion-item>
+
+            <ion-item  lines="none">
+              <ion-label>NA</ion-label>
+              <ion-radio slot="start" mode="md" value="NA"></ion-radio>
+            </ion-item>
+        
+            
+          </ion-radio-group>
+        </ion-list>
+      </ion-col>
+    </ion-row>
+
+    <ion-row>
+      <ion-col class="ion-padding-top text_front"   size="1">
+        20)
+      </ion-col>
+      <ion-col class="ion-padding-top text_front"  >
+        {{SiteAttributeQues[19]['Question']}}
+        <ion-list>
+          <ion-radio-group formControlName="question20">
+            <ion-item  lines="none">
+              <ion-label>Yes</ion-label>
+              <ion-radio slot="start" mode="md" value="Y"></ion-radio>
+            </ion-item>
+        
+            <ion-item  lines="none">
+              <ion-label>No</ion-label>
+              <ion-radio slot="start" mode="md" value="N"></ion-radio>
+            </ion-item>
+
+            <ion-item  lines="none">
+              <ion-label>NA</ion-label>
+              <ion-radio slot="start" mode="md" value="NA"></ion-radio>
+            </ion-item>
+        
+            
+          </ion-radio-group>
+        </ion-list>
+      </ion-col>
+    </ion-row>
+    <h1 class="heading_style">{{SiteAttributeQues[21]['Heading']}}</h1>
+
+    <ion-row>
+      <ion-col class="ion-padding-top text_front"   size="1">
+        21)
+      </ion-col>
+      <ion-col class="ion-padding-top text_front"  >
+        {{SiteAttributeQues[20]['Question']}}
+        <ion-list>
+          <ion-radio-group formControlName="question21">
+            <ion-item  lines="none">
+              <ion-label>Yes</ion-label>
+              <ion-radio slot="start" mode="md" value="Y"></ion-radio>
+            </ion-item>
+        
+            <ion-item  lines="none">
+              <ion-label>No</ion-label>
+              <ion-radio slot="start" mode="md" value="N"></ion-radio>
+            </ion-item>
+
+        
+            
+          </ion-radio-group>
+        </ion-list>
+      </ion-col>
+    </ion-row>
+
+    <ion-row>
+      <ion-col class="ion-padding-top text_front"   size="1">
+        22)
+      </ion-col>
+      <ion-col class="ion-padding-top text_front"  >
+        {{SiteAttributeQues[21]['Question']}}
+        <ion-list>
+          <ion-radio-group formControlName="question22">
+              <ion-item  lines="none">
+                <ion-label>Yes</ion-label>
+                <ion-radio slot="start" mode="md" value="Y"></ion-radio>
+              </ion-item>
+          
+              <ion-item  lines="none">
+                <ion-label>No</ion-label>
+                <ion-radio slot="start" mode="md" value="N"></ion-radio>
+              </ion-item>
+         </ion-radio-group>
+        </ion-list>
+      </ion-col>
+    </ion-row>
+
+    <ion-row>
+      <ion-col> <ion-button  (click)="int()"  class="sigin-button">Reset</ion-button></ion-col>
+      <ion-col> <ion-button [disabled]="siteattributesform.invalid" expand="block"   class="sigin-button" type="submit">Sumbit</ion-button></ion-col>
+    </ion-row>
+   
+</form>
+</ion-content>
+
+

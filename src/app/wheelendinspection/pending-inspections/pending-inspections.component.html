@@ -1,0 +1,76 @@
+<ion-header *ngIf="!getInspections">
+  <ion-toolbar color="primary" >
+  <ion-buttons slot="start">
+      <ion-back-button  class="button-native"  text="{{ 'back' | translate }}" defaultHref="/wheelendinspection" ></ion-back-button>
+   </ion-buttons>
+    <ion-title mode="ios">Pending Inspection(s)</ion-title>
+  </ion-toolbar>
+</ion-header>
+<ion-content *ngIf="!getInspections">
+  <ng-container *ngTemplateOutlet="pendingTable"></ng-container>
+</ion-content>
+
+<!-- ============================= -->
+<!-- EMBEDDED COMPONENT MODE -->
+<!-- ============================= -->
+<ng-container *ngIf="getInspections">
+  
+  <ng-container *ngTemplateOutlet="pendingTable"></ng-container>
+</ng-container>
+<ng-template #pendingTable>
+<div class="pending-table-container" >
+    <ngx-datatable 
+            class="material"
+            [columnMode]="ColumnMode.force"
+            [headerHeight]="50"
+            [footerHeight]="50"
+            [rowHeight]="50"
+            [scrollbarH]="true"
+            [rows]="rows"
+            [limit]="10" 
+            [sorts]="[{prop: 'Equipment#', dir: 'desc'}]"
+          >
+      <ngx-datatable-column name="Equipment#"  prop="Equipment#"   [width]="150"  [frozenLeft]="true">
+        <ng-template let-row="row" let-rowIndex="rowIndex"  ngx-datatable-cell-template>
+          <a (click)="gotoDetails(rowIndex)" >{{row['Equipment']}}</a>
+        </ng-template>
+      </ngx-datatable-column>
+
+      <ngx-datatable-column name="Insp Type" prop="Insp Type" [width]="80">
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          {{row['Insp Type']=='B' ? 'Basic' : 'Detailed'}}
+        </ng-template>
+      </ngx-datatable-column>
+      
+      <ngx-datatable-column name="Vendor"     [width]="100"  prop="Vendor">
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          <div>{{row['Vendor']}}</div>
+        </ng-template>
+      </ngx-datatable-column>
+
+      <ngx-datatable-column name="Location" [width]="100" prop="Location"  >
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          {{row['Location']}}
+        </ng-template>
+        
+      </ngx-datatable-column>
+    
+    <ngx-datatable-column name="Insp Date"  [width]="200" prop="Insp Date">
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          <div class="textwrap">{{row['Inspection Date']}}</div> 
+        </ng-template>
+      </ngx-datatable-column>
+
+      <ngx-datatable-column name="WO#" [width]="180" prop="WO#">
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          <div class="ion-text-right"> {{row['WO']}}</div>
+        </ng-template>
+        
+      </ngx-datatable-column>
+
+      
+      
+ 
+</ngx-datatable>
+</div>
+</ng-template>

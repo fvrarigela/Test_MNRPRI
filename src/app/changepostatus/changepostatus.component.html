@@ -1,0 +1,63 @@
+<ion-header >
+  <ion-toolbar color="primary" >
+    <ion-buttons slot="start">
+      <ion-icon name="close-circle-outline" style="font-size: 50px;" (click)="closeModel('close')"></ion-icon>
+    </ion-buttons>
+    <ion-title mode="ios" >
+      Update PO Work Order Status
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-card  >
+    <ion-card-content>
+      <ion-row>
+          <ion-col size="6"><b>WO#</b> <br> {{itemsdata[0]['WO Number']}} </ion-col>
+          <ion-col size="6"><b>Chassis ID</b> <br> {{itemsdata[0]['Chassis ID']}} </ion-col>
+      </ion-row> 
+      <ion-row>
+        <ion-col size="6"><b>Weighted Grade</b> <br> {{itemsdata[0]['Weighted Grade']}} </ion-col>
+        
+        <ion-col size="6"><b>Completed Date</b> <br> {{itemsdata[0]['Completed Dt']}} </ion-col>
+      </ion-row> 
+      <ion-row>
+        <ion-col size="12"><b>Vendor</b> <br> {{itemsdata[0]['Vendor']}} </ion-col>
+      </ion-row> 
+    </ion-card-content>
+</ion-card>
+
+  <div class="container">
+     <form [formGroup]="updateWorkOrderstatus_form" autocomplete="off" (ngSubmit)="UpdateWorkOrderstatus(updateWorkOrderstatus_form)">
+     
+        <ion-item>
+          <ion-label position="floating" >
+             Reason
+          </ion-label>
+        
+          <ion-select formControlName="reason"  interface="popover" required="true">
+            <ng-container *ngFor="let data of reasonsdata">
+              <ion-select-option 
+                [value]="data['Code']">
+                {{data['Desc']}}
+              </ion-select-option>
+            </ng-container>  
+          </ion-select>
+        </ion-item>
+
+        <div>
+            <ion-item>
+              <ion-label position="floating">Comments</ion-label>
+              <ion-input type="text"   formControlName="comments"  placeholder="Enter Comments"   ></ion-input>
+            </ion-item>
+          
+        </div>
+      <br><br>
+
+        <ion-button shape="round"  [disabled]="updateWorkOrderstatus_form.invalid"  expand="block"   class="sigin-button" type="submit"  >Update</ion-button>
+        <br><br>
+    </form>
+
+    </div>
+
+</ion-content>

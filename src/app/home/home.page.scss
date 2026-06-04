@@ -1,0 +1,63 @@
+// .row_style{
+//     border:1px solid;
+//     border-bottom-color:#009900; /* Green */
+//     // border-top-color:#FF0000;    /* Red */
+//     border-left-color:#330000;   /* Black */
+//     // border-right-color:#0000CC;
+// }
+
+
+
+.icon_style{
+    font-size: 45px;
+    color: #D50032;
+    margin-bottom: 5px;
+    // color: #222428;
+}
+
+
+.row_style_1{
+    border-top:    3px solid #ededed;
+//   border-right:  1px solid red; 
+   border-bottom: 3px solid #ededed;
+}
+
+.row_style_2{
+    border-top:    3px solid #ededed;
+    border-left:  3px solid #ededed; 
+    border-bottom: 3px solid #ededed;
+}
+.row_style_3{
+   
+    border-bottom: 3px solid #ededed;
+}
+
+.row_style_4{
+   
+    border-left:  3px solid #ededed; 
+    border-bottom: 3px solid #ededed;
+}
+.row_style_5{
+  
+  border-bottom: 3px solid #ededed;
+}
+
+.row_style_6{
+   
+    border-left:  3px solid #ededed; 
+    // border-bottom: 3px solid #ededed;
+}
+
+ion-content{
+    // --background: linear-gradient(to left bottom, #fdfbfb, #f9f7f8, #f4f4f5, #f0f0f2, #ebedee)!important; 
+     --background:#f4f5f8;
+     }
+
+// ion-header {
+//         height: 100px;//by default 56px
+// }
+
+
+//   ion-title{
+//       font-size: 2em;
+//   }

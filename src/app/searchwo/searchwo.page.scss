@@ -1,0 +1,76 @@
+
+
+  // .datatable-header-cell {
+  //   vertical-align: bottom;
+  //   border-bottom: 2px solid #ddd;
+  //   padding: 8px;
+  //   line-height: 1.42857143;
+  //   font-weight: bold;
+  //   color: rgb(51, 51, 51);
+  //   }
+
+
+
+  // ion-input {
+  //   font-size: 30px;
+  //   }
+
+    ion-alert.select-alert {
+      --background: black!important;
+  
+      button {
+          color: white !important;
+          font-size: 20px !important;
+      }
+  
+      .sc-ion-alert-md {
+          color: white;
+      }
+
+     
+  }
+
+  .load_ft_list{
+    width:100%;
+    height:auto;
+    max-height:200px; 
+    overflow: auto;
+    position: absolute;
+    z-index: 10000;
+    border-color: transparent;
+    border-style: solid;
+    /* top, right, bottom, left - just like margin and padding */
+    border-width: 0 2px 2px 2px;
+    border-radius: 0px 0px 5px 5px;
+    box-shadow: 0px 2px 5px 0px rgba(157,173,157,0.75);
+   -webkit-box-shadow: 0px 2px 5px 0px rgba(157,173,157,0.75);
+   -moz-box-shadow: 0px 2px 5px 0px rgba(157,173,157,0.75);
+   
+  }
+
+  ion-content{
+   --background:#f4f5f8;
+    }
+#cameraPreview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+  .scanner-box {
+  position: fixed;
+  top: 40%;
+  left: 10%;
+  width: 80%;
+  height: 120px;
+  border: 3px solid red;
+  z-index: 999;
+}
+
+.add-button {
+  --background: var(--ion-color-primary);
+}
+
+   

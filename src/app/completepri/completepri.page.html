@@ -1,0 +1,247 @@
+<ion-header >
+  <ion-toolbar color="primary" >
+  
+    <ion-buttons slot="start">
+      <ion-back-button  class="button-native"  text="{{ 'back' | translate }}" defaultHref="/tabsModule/tabs/home"></ion-back-button>
+   </ion-buttons>
+
+    <ion-title mode="ios" >
+          {{'completedpri'  |  translate}}
+    </ion-title>
+    
+  
+    
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div style="background-color: #ffff; border-radius: 8px;margin: 10px;">
+    <ion-grid>
+      <form [formGroup]="completepri_form" autocomplete="off" (ngSubmit)="get_complete_pris(completepri_form)">
+      <ion-row>
+          <ion-col>
+              <ion-item  id="completefromdate-modal" >
+                <ion-label position="floating"> From Date</ion-label>
+                <ion-input    formControlName="from_date"   type="text"></ion-input>
+              </ion-item>
+
+              <ion-modal class="shipment-calender" trigger="completefromdate-modal" mode="md">
+                <ng-template>
+                  <ion-content>
+                    <ion-datetime 
+                      #comfromdateTime
+                      presentation="date"
+                      size="cover"
+                      [max]="mindate"
+                      [value]="fromdateSelectValue"
+                      (ionChange)="changefromdate(comfromdateTime.value)"
+                      >
+                        <ion-buttons slot="buttons">
+                          <ion-button (click)="fromdate_cancel()">
+                          Cancel
+                          </ion-button>
+                          <ion-button (click)="fromdate_select(comfromdateTime.value)">
+                          Select
+                          </ion-button>
+                      </ion-buttons>
+                    </ion-datetime>
+                   </ion-content>
+                    <!-- <ion-content>
+                        <ion-datetime 
+                        size="cover"
+                        #fromdateTime
+                        max="2083-12-12"
+                        (ionChange)="changefromdatemin(fromdateTime.value)"
+                        (ionCancel)="showfromDate = false;">
+                        <ion-buttons slot="buttons">
+                        <ion-button (click)="fromdate_cancel()">
+                        Cancel
+                        </ion-button>
+                        <ion-button (click)="fromdate_select(fromdateTime.value)">
+                        Select
+                        </ion-button>
+                        </ion-buttons>
+                        </ion-datetime>
+                    </ion-content> -->
+                </ng-template>
+
+              </ion-modal>
+
+          </ion-col>
+
+          <ion-col >
+            <ion-item  id="todate-modal" >
+                  <ion-label position="floating"> To Date </ion-label>
+                  <ion-input    formControlName="to_date"   type="text"></ion-input>
+              </ion-item>
+
+              <ion-modal class="shipment-calender" trigger="todate-modal" mode="md">
+                  <ng-template>
+                    <ion-content>
+                      <ion-datetime 
+                        #comtodateTime
+                        presentation="date"
+                        size="cover"
+                        [max]="mindate"
+                        [value]="todateSelectValue"
+                        (ionChange)="changetodate(comtodateTime.value)">
+                          <ion-buttons slot="buttons">
+                            <ion-button (click)="todate_cancel()">
+                             Cancel
+                            </ion-button>
+                            <ion-button (click)="todate_select(comtodateTime.value)" >
+                             Select
+                            </ion-button>
+                        </ion-buttons>
+                      </ion-datetime>
+                    </ion-content>
+                      <!-- <ion-content>
+                          <ion-datetime 
+                          size="cover"
+                          #comtodateTime
+                          max="2083-12-12"
+                          (ionChange)="changetodatemin(todateTime.value)"
+                          (ionCancel)="showtoDate = false;">
+                          <ion-buttons slot="buttons">
+                          <ion-button (click)="todate_cancel()">
+                          Cancel
+                          </ion-button>
+                          <ion-button (click)="todate_select(todateTime.value)" >
+                          Select
+                          </ion-button>
+                          </ion-buttons>
+                          </ion-datetime>
+                      </ion-content> -->
+                  </ng-template>
+
+              </ion-modal>
+          </ion-col>
+      </ion-row>
+
+      <ion-row>
+        <ion-col>
+          <!-- <ion-item>
+              <ion-label position="floating">Vendor</ion-label>
+              <ion-select interface="popover" formControlName="vendor">
+                <ion-select-option
+                *ngFor="let obj of vendorcodedata; let i = index"
+                [value]="obj['Result Code']">
+                {{obj['Result Name'].split('-')[1]}}
+                </ion-select-option>
+              </ion-select>
+          </ion-item> -->
+          <div>
+            <ion-item>
+              <ion-label position="floating">Vendor</ion-label>
+              <ion-input type="text"  style="text-transform:uppercase" formControlName="vendor" value="" placeholder="Search Vendor"  (keyup)="getfiltervendor($event)" ></ion-input>
+            </ion-item>
+          
+            <ion-list  *ngIf="isDrp_Dwn_Enable" class="load_ft_list">
+              <ion-item *ngFor="let item of vendor_filter"   (click)="chooseItem(item)" >
+                  {{ item['Result Name'] }}
+              </ion-item>
+            </ion-list>
+         </div>
+        </ion-col>
+
+          <ion-col>
+              <div  style="margin-top: 10px;">
+                <ion-button [disabled]="completepri_form.invalid"   expand="block"  class="sigin-button" type="submit">Filter</ion-button>
+              </div>
+          </ion-col>
+      </ion-row>
+      </form>
+    </ion-grid>
+  </div>
+
+
+  <div  style="background-color: #ffff; border-radius: 8px;margin: 10px;">
+
+    <ngx-datatable  class="material"
+    [columnMode]="ColumnMode.force"
+    [headerHeight]="50"
+    [footerHeight]="50"
+    [rowHeight]="50"
+    [scrollbarH]="true"
+    [rows]="rows"
+    [limit]="10"
+     >
+<!-- [sorts]="[{prop: 'WO Number', dir: 'desc'}]" -->
+    <ngx-datatable-column [sortable]="false"  [width]="50"   [frozenLeft]="true">
+      <ng-template let-row="row" ngx-datatable-cell-template>
+        <!-- <input
+          type="checkbox"
+          [(ngModel)]="row.selected"
+          (change)="onCheckboxChange(row)"
+          class="custom-checkbox"
+        /> -->
+        <ion-icon name="pencil-outline" class="icon_style"  (click)="onCheckboxChange(row)"></ion-icon>
+      </ng-template>
+    </ngx-datatable-column>
+
+    <ngx-datatable-column [sortable]="false"  [width]="50"   [frozenLeft]="true">
+      <ng-template let-row="row"    ngx-datatable-cell-template>
+        <!-- <ion-icon name="pencil-outline" class="icon_style" *ngIf="row['Exclude Flag'] != 'Y'"  (click)="updateviewworkorderpage(row)"></ion-icon>&nbsp; &nbsp; -->
+        <ion-icon name="document-text-outline" *ngIf="row['Report'] != '' " (click)="viewPdf(row['Report'])" class="icon_style"></ion-icon>
+      </ng-template>
+    </ngx-datatable-column>
+
+   <ngx-datatable-column name="WO#"  [width]="180" [frozenLeft]="true" prop="WO Number">
+      <ng-template let-row="row" ngx-datatable-cell-template>
+        <a (click)="viewcompleteWorkOrderpage(row['WO Number'],row)">{{row['WO Number']}}</a>
+      </ng-template>
+    </ngx-datatable-column>
+
+
+   
+
+    <!-- <ngx-datatable-column name="Report">
+      <ng-template let-row="row" ngx-datatable-cell-template>
+        {{row['Report']}}
+      </ng-template>
+    </ngx-datatable-column> -->
+
+    <ngx-datatable-column name="Vendor" prop="Vendor" [width]="300">
+      <ng-template let-row="row" ngx-datatable-cell-template>
+          {{row['Vendor']}}
+      </ng-template>
+    </ngx-datatable-column>
+
+    <ngx-datatable-column name="Chassis#" prop="Chassis ID">
+      <ng-template let-row="row" ngx-datatable-cell-template>
+        {{row['Chassis ID']}}
+      </ng-template>
+    </ngx-datatable-column>
+
+
+    <ngx-datatable-column name="Weighted Grade" prop="Weighted Grade" [width]="200">
+      <ng-template let-row="row" ngx-datatable-cell-template>
+     <div class="ion-text-center"> {{row['Weighted Grade']}}</div>  
+      </ng-template>
+    </ngx-datatable-column>
+
+    <ngx-datatable-column name="Created Dt" prop="Created Dt">
+      <ng-template let-row="row" ngx-datatable-cell-template>
+        {{row['Created Dt']}}
+      </ng-template>
+    </ngx-datatable-column>
+
+    <ngx-datatable-column name="Completed Dt" prop="Completed Dt">
+      <ng-template let-row="row" ngx-datatable-cell-template>
+        {{row['Completed Dt']}}
+      </ng-template>
+    </ngx-datatable-column>
+    
+    <ngx-datatable-column name="PRI Type"   [width]="150" prop="PRI Type">
+         <ng-template let-row="row" ngx-datatable-cell-template>
+           <div class="ion-text-center">{{row['PRI Type']}}</div> 
+         </ng-template>
+      </ngx-datatable-column>  
+
+    </ngx-datatable>
+
+</div>
+
+
+
+</ion-content>

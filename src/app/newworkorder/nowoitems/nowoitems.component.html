@@ -1,0 +1,240 @@
+<ion-header >
+  <ion-toolbar color="primary" >
+    <ion-buttons slot="start">
+      <ion-icon name="close-circle-outline" style="font-size: 50px;" (click)="closeModel('close')"></ion-icon>
+    </ion-buttons>
+    <ion-title mode="ios" >
+      NO WO PRI Line-item {{action}}
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+
+<ion-content>
+   <ion-card *ngFor="let work of WorkOrderHeaderData">
+      <ion-card-content>
+         <ion-row>
+            <ion-col size-md="2"><span class="card_font"><b>Chassis#</b> <br> {{work['Equipment ID']}} </span></ion-col>
+            <ion-col size-md="6"><span class="card_font"><b>Asset ID#</b> <br> {{work['Asset ID']}} </span></ion-col>
+            <ion-col size-md="2"><span class="card_font"><b>Work Order#</b> <br> {{work['WO Number']}} </span></ion-col>
+            <ion-col size-md="2"><span class="card_font"><b>Repair DT</b> <br> {{work['Repair Date']}}</span> </ion-col>
+          </ion-row>
+
+          <ion-row>
+              <ion-col size-md="2"><span class="card_font"><b>Vendor</b> <br> {{work['Vendor']}}</span> </ion-col>
+              <ion-col size-md="6"><span class="card_font"><b>Vendor Location</b> <br> {{work['Vendor Location']}}</span> </ion-col>
+              <ion-col size-md="4"><span class="card_font"><b>Weighted Grade</b> <br> {{work['Grade']}}</span></ion-col>
+          </ion-row>
+      </ion-card-content>
+    </ion-card>
+    
+      <div style=" border-radius: 8px;margin: 10px;">
+        <ion-grid>
+            <form [formGroup]="workorder_form" autocomplete="off" >
+        
+            <ion-row>
+                <ion-col >
+                  <ion-item>
+                    <ion-label position="floating">Component Category<span class="star">*</span></ion-label>
+
+                    <ionic-selectable
+                        formControlName="category"
+                        [items]="category_data"
+                        itemValueField="Category Code"
+                        itemTextField="Category Desc"
+                        [canSearch]="true"
+                        searchPlaceholder="Search Category"
+                        (onChange)="onCategoryChange($event)">
+                    </ionic-selectable>
+
+                  </ion-item>
+                </ion-col>
+            </ion-row>
+
+            <ion-row>
+                <ion-col >
+                  <ion-item>
+                    <ion-label position="floating">Component<span class="star">*</span></ion-label>
+
+                    <ionic-selectable
+                        formControlName="component"
+                        [items]="component_data"
+                        itemValueField="Comp Code"
+                        itemTextField="Comp Desc"
+                        [canSearch]="true"
+                        searchPlaceholder="Search component"
+                        (onChange)="onComponentChange($event);"
+                        >
+                    </ionic-selectable>
+                   </ion-item>
+                </ion-col>
+            </ion-row>
+            <ion-row>
+                <ion-col >
+                  <ion-item>
+                    <ion-label position="floating">Repair<span class="star">*</span></ion-label>
+
+                    <ionic-selectable
+                        formControlName="repair"
+                        [items]="repair_data"
+                        itemValueField="Repair Code"
+                        itemTextField="Repair Desc"
+                        [canSearch]="true"
+                        searchPlaceholder="Search repair"
+                        (onChange)="onRepairChange($event)"
+                        >
+                    </ionic-selectable>
+                   </ion-item>
+                </ion-col>
+            </ion-row>
+            <ion-row>
+                <ion-col >
+                  <ion-item>
+                    <ion-label position="floating">Damage Location<span class="star">*</span></ion-label>
+
+                    <ionic-selectable
+                        formControlName="damage_location"
+                        [items]="damage_location_data"
+                        itemValueField="Location Code"
+                        itemTextField="Location Desc"
+                        [canSearch]="true"
+                        searchPlaceholder="Search damage location"
+                      >
+                    </ionic-selectable>
+                   </ion-item>
+                </ion-col>
+            </ion-row>
+          <ion-row>
+            <ion-col>
+              <ion-item>
+                <ion-label position="floating">Quantity<span class="star">*</span></ion-label>
+                <ion-input type="number" formControlName="quantity" min="0"></ion-input>
+              </ion-item>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col>
+              <!-- <ion-item>
+                 <ion-label position="floating">Grade<span class="star">*</span></ion-label>
+                <ion-input type="number" formControlName="grade" min="0" ></ion-input>
+              </ion-item> -->
+              <ion-item>
+                <ion-label position="floating" >
+                  Grade<span class="star">*</span>
+                </ion-label>
+              
+                <ion-select formControlName="grade"  interface="popover" >
+                  <ion-select-option
+                    *ngFor="let obj of gradesdata; let i = index"
+                    [value]="obj.Code">
+                    {{obj.Value}}
+                  </ion-select-option>
+                </ion-select>
+              </ion-item>
+            </ion-col>
+          </ion-row>
+            <ion-row>
+                <!-- <ion-col>
+                    <ion-item>
+                        <ion-label position="floating">Comments<span class="star">*</span></ion-label>
+                        <ion-textarea
+                            formControlName="comments"
+                            autoGrow="true"
+                            rows="2"
+                            placeholder="Enter comments">
+                        </ion-textarea>
+                   </ion-item> 
+                   
+                </ion-col>-->
+                <ion-col size="11">
+                  <ion-item>
+                  <ion-label position="floating">Comments<span class="star">*</span>
+                    </ion-label>
+                    <ion-select formControlName="comments"  interface="popover">
+                      <ion-select-option
+                        *ngFor="let obj of commentsdata; let i = index"
+                        [value]="obj.comments" >
+                        {{obj.comments}}
+                      </ion-select-option>
+                    </ion-select>
+                  </ion-item>
+                </ion-col>
+                <ion-col size="1" class="add-btn-col">
+                  <ion-button
+                      expand="block"
+                      fill="clear"
+                      size="large"
+                      class="add-comment-btn"
+                      (click)="openAddComment()">
+
+                    <ion-icon name="add-circle"></ion-icon>
+
+                  </ion-button>
+                </ion-col>
+            </ion-row>
+          <ion-row>  
+          <ion-item>
+            <ion-label position="stacked">
+              Click Icon to Capture the Picture<span class="star">*</span>
+            </ion-label>
+
+            <div class="input-with-icons">
+              <ion-input
+                
+                type="text"
+                formControlName="item_pic">
+              </ion-input>
+
+              <div class="icon-group">
+                <ion-icon
+                  name="attach-outline"
+                  (click)="pickFromGallery()">
+                </ion-icon>
+
+                <ion-icon
+                  name="camera"
+                  (click)="captureImage()">
+                </ion-icon>
+              </div>
+            </div>
+          </ion-item>
+          </ion-row>
+
+        <ion-note color="danger" *ngIf="images.length >5">
+          Maximum 5 images allowed
+        </ion-note>
+
+        <ion-row>
+          <ion-col size="6" *ngFor="let img of imageLists;let i=index;"  >
+            <div class="image-container">
+              <ion-icon class="image-delete-icon" *ngIf="img.url != '' " name="close-circle-outline"  (click)="delete_img_alert(i)"></ion-icon> 
+              <img  class="upload_img"  *ngIf="img.url != '' "   [src]="img.url" />
+            </div>
+          </ion-col>
+        </ion-row>
+
+       </form>
+      </ion-grid>
+</div>
+
+
+</ion-content>
+<ion-footer>
+  <ion-toolbar class="footer-toolbar">
+    <ion-grid>
+      <ion-row>
+        <ion-col size="3">
+          <ion-button expand="block" class="sigin-button" type="button" (click)="closeModel('close')">
+            Exit
+          </ion-button>
+        </ion-col>
+        <ion-col size="6"></ion-col>
+        <ion-col size="3">
+          <ion-button expand="block" [disabled]="workorder_form.invalid" class="sigin-button" type="button" (click)="save()">
+            Submit
+          </ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-toolbar>
+</ion-footer>

@@ -1,0 +1,142 @@
+.container {
+    background: #fff;
+    padding: 0.5rem 2rem;
+    border-radius: 8px;
+    margin: 10px;
+  }
+  
+
+
+  .error
+  {
+    color: red;
+    font-size: 11px;
+  }
+
+ .star{
+  color: red;
+}
+
+  ion-content{
+    //--background:#f4f5f8;
+    // --background:#e1e2e6;
+     }
+.image-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.camera-icon {
+  font-size: 26px;
+  color: #e91e63;
+}
+
+.capture-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.icon-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.camera {
+  font-size: 26px;
+}
+
+.preview-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+  overflow-x: auto;
+}
+
+
+.image-container {
+  position: relative;
+}
+
+.upload_img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.image-delete-icon {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  font-size: 26px;
+  color: red;          /* ✅ red color */
+  background: white;  /* optional: white background */
+  border-radius: 50%;
+  z-index: 10;
+}
+
+.input-with-icons {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+ion-input {
+  flex: 1; /* take full space */
+}
+
+.icon-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: 10px;
+}
+
+.icon-group ion-icon {
+  font-size: 26px;
+  cursor: pointer;
+}
+.icon-group ion-icon {
+  font-size: 26px;
+  padding: 6px;
+  border-radius: 50%;
+  color:#e91e63
+}
+ .load_ft_list{
+      width: 700px;
+      height:auto;
+      max-height:200px; 
+      overflow: auto;
+      position: absolute;
+      z-index: 10000;
+      border-color: transparent;
+      // border-color: red;
+      border-style: solid;
+      /* top, right, bottom, left - just like margin and padding */
+      border-width: 0 2px 2px 2px;
+      border-radius: 0px 0px 5px 5px;
+      box-shadow: 0px 2px 5px 0px rgba(157,173,157,0.75);
+     -webkit-box-shadow: 0px 2px 5px 0px rgba(157,173,157,0.75);
+     -moz-box-shadow: 0px 2px 5px 0px rgba(157,173,157,0.75);
+     border-radius: 5px;
+     
+    }
+
+.add-comment-btn {
+  height: 80px;            // match ion-select height
+  --padding-start: 0;
+  --padding-end: 0;
+}
+
+.add-comment-btn ion-icon {
+  font-size: 62px;         // make icon bigger
+  color: var(--ion-color-danger);
+}
+
+.add-btn-col {
+  display: flex;
+  align-items: center;     // vertical center
+  justify-content: center; // horizontal center
+}

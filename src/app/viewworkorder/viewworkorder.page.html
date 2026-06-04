@@ -1,0 +1,216 @@
+
+<ion-header >
+  <ion-toolbar color="primary" >
+    <ion-buttons slot="start">
+      <!-- <ion-back-button  class="button-native"  text="{{ 'back' | translate }}" defaultHref="/tabsModule/tabs/home"></ion-back-button> -->
+      <ion-icon slot="start" (click)="backbutton()" size="large" ios="arrow-back-outline"
+      md="arrow-back-sharp"></ion-icon>
+   </ion-buttons>
+    <ion-title mode="ios" >
+      {{'view/updateworkorder' | translate}}
+     </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  
+
+    <ion-card *ngFor="let work of WorkOrderHeaderData">
+      <ion-card-content>
+        <!-- <div  *ngFor="let work of WorkOrderHeaderData" style="background-color: #ffff;padding:10px ; border-radius: 8px;margin: 10px;"> -->
+          <ion-row>
+            <ion-col size-md="2"><span class="card_font"><b>Chassis#</b> <br> {{work.Chassis}} </span></ion-col>
+            <ion-col size-md="6"><span class="card_font"><b>Vendor</b> <br> {{work.Vendor}} </span></ion-col>
+            <ion-col size-md="2"><span class="card_font"><b>Repair Date</b> <br> {{work['Repair Date']}} </span></ion-col>
+            <ion-col size-md="2"><span class="card_font"><b>Repair RQ DT</b> <br> {{work['Repair RQ Date']}}</span> </ion-col>
+          </ion-row>
+
+          <ion-row>
+              <ion-col size-md="2"><span class="card_font"><b>Vendor Type</b> <br> {{work['Vendor Type']}}</span> </ion-col>
+              <ion-col size-md="6"><span class="card_font"><b>WO Number</b> <br> {{work['WO Number']}}</span> </ion-col>
+              <ion-col size-md="2"><span class="card_font"><b>Invoice Date</b> <br> {{work['Invoice Date']}}</span></ion-col>
+              <ion-col size-md="2"><span class="card_font"><b>Total Amount</b> <br>$ {{work['Total Amount']}} </span></ion-col>
+          </ion-row>
+
+          <ion-row>
+            <ion-col size-md="2"><span class="card_font"><b>Repair Type</b> <br> {{work['Repair Type']}}</span> </ion-col>
+            <ion-col size-md="6"><span class="card_font"><b>Location</b> <br> {{work['Location']}} </span></ion-col>
+            <ion-col size-md="4"><span class="card_font"><b>Mechanic</b> <br> {{work['Mechanic']}}</span> </ion-col>
+            
+          </ion-row>
+
+          <ion-row>
+            <ion-col size-md="2"><span class="card_font"><b>Pool</b> <br> {{work['Pool']}} </span></ion-col>
+            <ion-col size-md="6"><span class="card_font"><b>Product</b> <br> {{work['Product']}}</span> </ion-col>
+            <ion-col size-md="4"><span class="card_font"><b>Weighted Grade</b> <br> {{work['Weighted Grade']}}</span></ion-col>
+          </ion-row>
+
+        <!-- </div> -->
+          
+      </ion-card-content>
+    </ion-card>
+
+    <div  style="background-color: #ffff; border-radius: 8px;margin: 10px;">
+        <ngx-datatable
+                class="material"
+                [columnMode]="ColumnMode.force"
+                [headerHeight]="50"
+                [footerHeight]="50"
+                [rowHeight]="50"
+                [scrollbarH]="true"
+                [rows]="WorkorderLineItemsData"
+                [limit]="5" 
+                [sorts]="[{prop: 'Total Cost', dir: 'desc'}]"
+                [rowClass]="getrowclass"
+              >
+              <ngx-datatable-column [sortable]="false"  [width]="50"   [frozenLeft]="true">
+                <ng-template let-row="row"    ngx-datatable-cell-template>
+                  <ion-icon name="pencil-outline" class="icon_style" *ngIf="row['Exclude Flag'] != 'Y'"  (click)="updateviewworkorderpage(row)"></ion-icon>&nbsp; &nbsp;
+                   <!-- <span    class="material-icons-outlined icon_style" (click)="updateviewworkorderpage(row)" >edit</span>&nbsp; &nbsp; -->
+                </ng-template>
+              </ngx-datatable-column>
+
+              <ngx-datatable-column [sortable]="false"  [width]="50"   [frozenLeft]="true">
+                <ng-template let-row="row"    ngx-datatable-cell-template>
+                  <!-- <ion-icon name="pencil-outline" class="icon_style" *ngIf="row['Exclude Flag'] != 'Y'"  (click)="updateviewworkorderpage(row)"></ion-icon>&nbsp; &nbsp; -->
+                  <ion-icon name="images-outline" *ngIf="row['Image1'] != '' || row['Image2'] != '' || row['Image3'] != '' || row['Image4'] != ''" (click)="img_modal(row)" class="icon_style" ></ion-icon>
+                </ng-template>
+              </ngx-datatable-column>
+
+              <ngx-datatable-column  [width]="100" [sortable]="false"  name="Exclude"  [frozenLeft]="true">
+                <ng-template let-row="row"    ngx-datatable-cell-template>
+
+                 &nbsp; &nbsp; <ion-checkbox  mode="md" [checked]="row['Exclude Flag'] == 'Y' ? true   : false"  (click)="exclude_alert(row['index'])" ></ion-checkbox>
+                  <!-- <ion-checkbox  mode="md" [checked]="row['Exclude Flag'] == 'Y' ? true   : false" [disabled]="row['Exclude Flag']=='Y' ? true   : false"  (click)="exclude_alert(row['index'])" ></ion-checkbox> -->
+               
+                </ng-template>
+              </ngx-datatable-column>
+              
+
+              <ngx-datatable-column name="Grade"  prop="Grade" [width]="100">
+                <ng-template let-row="row" ngx-datatable-cell-template>
+                  &nbsp; &nbsp;{{row['Grade']}}
+                </ng-template>
+              </ngx-datatable-column>
+
+              <ngx-datatable-column name="Component"  prop="Component"  [width]="320">
+                <ng-template let-row="row"   ngx-datatable-cell-template>
+                  <div class="textwrap"> {{row['Component']}}</div>
+                </ng-template>
+              </ngx-datatable-column>
+            
+              <ngx-datatable-column name="Damage"  prop="Damage" [width]="270">
+                <ng-template let-row="row" ngx-datatable-cell-template>
+                  {{row['Damage']}}
+                </ng-template>
+              </ngx-datatable-column>
+
+              <ngx-datatable-column name="Repair"  prop="Repair" [width]="300">
+                <ng-template let-row="row" ngx-datatable-cell-template>
+                  {{row['Repair']}}
+                </ng-template>
+              </ngx-datatable-column>
+              
+              <ngx-datatable-column name="Location" prop="Location" [width]="300">
+                <ng-template let-row="row" ngx-datatable-cell-template>
+                  <div class="textwrap">{{row['Location']}}</div>
+                </ng-template>
+              </ngx-datatable-column>
+              Total Labor Cost
+
+              <ngx-datatable-column name="Exclude" prop="Exclude Flag" >
+                <ng-template let-row="row" ngx-datatable-cell-template>
+                  &nbsp; &nbsp; &nbsp;{{row['Exclude Flag']}}
+                </ng-template>
+              </ngx-datatable-column>
+
+             
+        
+              <ngx-datatable-column name="Grade Comments" [width]="300" prop="comments">
+                <ng-template let-row="row" ngx-datatable-cell-template>
+                  {{row['comments']}}
+                </ng-template>
+              </ngx-datatable-column>
+
+              <ngx-datatable-column name="Total Labor Cost" [width]="200" prop="Total Labor Cost">
+                <ng-template let-row="row" ngx-datatable-cell-template>
+                  <div class="ion-text-right"> $ {{row['Total Labor Cost']}}</div>
+                </ng-template>
+              </ngx-datatable-column>
+        
+              <ngx-datatable-column name="Total Parts" prop="Total Parts">
+                <ng-template let-row="row" ngx-datatable-cell-template>
+                  <div class="ion-text-right"> $ {{row['Total Parts']}}</div>
+                </ng-template>
+              </ngx-datatable-column>
+
+             <ngx-datatable-column name="Total Cost" prop="Total Cost">
+                <ng-template let-row="row" ngx-datatable-cell-template>
+                  <div class="ion-text-right">  $ {{row['Total Cost']}}</div>
+                </ng-template>
+              </ngx-datatable-column>
+
+        </ngx-datatable>
+
+        <div  style="height: 5px;"></div>
+        
+    </div>
+    <ion-button shape="round" expand="block" [disabled]="completedisable"  (click)="CompleteLineItems()"   class="sigin-button"   >Complete</ion-button>
+
+    <div  style="background-color: #ffff; border-radius: 8px;margin: 10px;">
+      <ngx-datatable
+              class="material"
+              [columnMode]="ColumnMode.force"
+              [headerHeight]="50"
+              [footerHeight]="50"
+              [rowHeight]="50"
+              [scrollbarH]="true"
+              [rows]="WorkOrderItemParts"
+              [sorts]="[{prop: 'Item NO', dir: 'desc'}]"
+              [limit]="10">
+            
+
+            <ngx-datatable-column name="Item#" prop="Item NO"  [width]="100">
+              <ng-template let-row="row"   ngx-datatable-cell-template>
+                <div class="ion-text-center"> {{row['Item NO']}}</div>
+              </ng-template>
+            </ngx-datatable-column>
+          
+            <ngx-datatable-column name="Part Name" prop="Part Name"  [width]="200">
+              <ng-template let-row="row" ngx-datatable-cell-template>
+                {{row['Part Name']}}
+              </ng-template>
+            </ngx-datatable-column>
+
+            <ngx-datatable-column name="Unit Price"  prop="Unit Price"  >
+              <ng-template let-row="row" ngx-datatable-cell-template>
+                <div class="ion-text-end">$ {{row['Unit Price']}}</div>
+              </ng-template>
+            </ngx-datatable-column>
+            
+            <ngx-datatable-column name="Quantity"  prop="Quantity"  [width]="120">
+              <ng-template let-row="row" ngx-datatable-cell-template>
+               <div class="ion-text-center"> {{row['Quantity']}}</div>
+              </ng-template>
+            </ngx-datatable-column>
+      
+            <ngx-datatable-column name="Tax Rate"  prop="Tax Rate" >
+              <ng-template let-row="row" ngx-datatable-cell-template>
+                <div class="ion-text-right">${{row['Tax Rate']}}</div>
+              </ng-template>
+            </ngx-datatable-column>
+          
+          
+            <ngx-datatable-column name="Total Price"  prop="Total Price" >
+              <ng-template let-row="row" ngx-datatable-cell-template>
+                <div class="ion-text-right">${{row['Total Price']}}</div>
+              </ng-template>
+            </ngx-datatable-column>
+
+      </ngx-datatable>
+    </div>
+
+    
+
+</ion-content>

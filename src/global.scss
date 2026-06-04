@@ -1,0 +1,408 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "~@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "~@ionic/angular/css/normalize.css";
+@import "~@ionic/angular/css/structure.css";
+@import "~@ionic/angular/css/typography.css";
+@import '~@ionic/angular/css/display.css';
+
+/* Optional CSS utils that can be commented out */
+@import "~@ionic/angular/css/padding.css";
+@import "~@ionic/angular/css/float-elements.css";
+@import "~@ionic/angular/css/text-alignment.css";
+@import "~@ionic/angular/css/text-transformation.css";
+@import "~@ionic/angular/css/flex-utils.css";
+@import 'material-icons/iconfont/material-icons.css';
+
+// @import "./node_modules/@swimlane/ngx-datatable/index.css";
+// @import "./node_modules/@swimlane/ngx-datatable/themes/material.scss";
+// @import "./node_modules/@swimlane/ngx-datatable/themes/dark.scss";
+// @import "./node_modules/@swimlane/ngx-datatable/themes/bootstrap.scss";
+// @import "./node_modules/@swimlane/ngx-datatable/assets/icons.css";
+
+@import "../node_modules/@swimlane/ngx-datatable/index.css";
+@import "../node_modules/@swimlane/ngx-datatable/themes/material.scss";
+@import "../node_modules/@swimlane/ngx-datatable/themes/dark.scss";
+@import "../node_modules/@swimlane/ngx-datatable/themes/bootstrap.scss";
+@import "../node_modules/@swimlane/ngx-datatable/assets/icons.css";
+
+   
+
+    
+
+        ion-button{
+          text-transform: capitalize !important;
+         
+        }
+
+        ion-segment-button {
+          text-transform: capitalize !important;
+        }
+
+        .div_style{
+          padding-top: 24px;
+          width: 100%;
+          // height: 160px;
+          height: 150px;
+          font-size: 18px;
+          font-weight: bold;
+          color: #222428;
+          
+         }
+
+         .version{
+          padding: 5px;
+          font-size: 1.2em;
+          color: #8d8d8d;
+            }
+          
+          .rembermetext{
+            color: #8d8d8d;
+          }
+           
+          
+          ion-toggle {
+            zoom: 1;
+          }
+        
+          .forgot{
+            color: #000000;
+            font-size:  1.5em !important;
+          }
+        
+          .light_text{
+            font-size:1.2em;
+          }
+
+        .username_mobile{
+          margin-right: 10px;
+          color:#000000;
+        }
+
+        .username_mobile2{
+          margin-right: 20px;
+          color:#ffffff;
+          display: none;
+        }
+
+      .textwrap{
+        // white-space: nowrap;
+        inline-size: 150px;
+        overflow-wrap: break-word;
+       
+      }
+
+      .loginstyle{
+        width:100%
+      }
+
+
+
+.create-load-input-icon {
+  z-index: 1000;
+  position: absolute;
+  right: 0;
+  bottom: 0px;
+  color:  var(--ion-color-primary);
+  font-size: 50px;
+
+}
+.create-load-input-icon-side {
+  z-index: 1000;
+  position: absolute;
+  right:70px ;
+  bottom: 0px;
+  color:  var(--ion-color-primary);
+  font-size: 50px;
+
+}
+
+.error
+{
+  color: red;
+  font-size: 20px;
+}
+
+.error_text
+{
+  color: red;
+  font-size: 20px;
+  padding-left: 15px;
+}
+
+.gadedrow{
+  background-color:#6dd797;
+  color: white !important;    
+}
+
+.notgadedrow{
+  background-color:transparent;
+}
+
+.table_coulm_668{
+  display: none;
+}
+
+.table_coulm{
+  display: block;
+
+}
+
+.card_font{
+  font-size:10px
+}
+
+.icon_style{
+  font-size: 18px;
+}
+
+.forgot-password-title {
+  color: #000;
+  font-family: "Open Sans", sans-serif;
+  font-weight: 600;
+  margin-left: 20px;
+  
+}
+
+.upload_img{
+  width: 150px;
+  height:150px
+}
+
+.image_dle{
+  position: absolute;
+  right: 5px;
+  color: #f4f5f8;
+  font-size: 30px;
+ }
+
+@media screen and (min-width:668px) {
+
+
+
+  ion-title{
+  font-size: 30px;
+
+  }
+
+  .label_text{
+  font-size: 1.5em !important;
+  }
+
+  ion-toolbar{
+  --min-height:80px!important;
+  }
+  
+  .sigin-button {
+    width: 100%;
+    --background: var(--ion-color-primary);
+    font-size:25px;
+    letter-spacing: 1px;
+    font-family: "Open Sans", sans-serif;
+    font-weight: 400;
+    height: 55px;
+  }
+
+  ion-back-button{
+  --icon-font-size:40px;
+  }
+
+  .button-native 
+  {
+    box-shadow: none;
+    font-size: 30px !important;
+
+  }
+  .button-inner
+  {
+   font-size: 35px !important;
+  }
+
+  ion-input {
+   font-size: 20px !important;
+  }
+
+  ion-select{
+   font-size: 20px !important;
+  }
+
+  ion-label{
+   font-size: 1.4em !important;
+  }
+
+  ngx-datatable *, .ngx-datatable :after, .ngx-datatable :before {
+    box-sizing: border-box;
+    font-size: 20px;
+  }
+
+  .custom-modal 
+  {
+    --height:100%;
+    --width:100%;
+  }
+
+  .my-custom-class{
+    --background: #e5e5e5;
+    --min-height:300px;
+    --min-width:500px;
+
+  }
+
+  .alert-wrapper.sc-ion-alert-ios {
+    border-radius: 13px;
+    -webkit-box-shadow: none;
+    box-shadow: none;
+    overflow: hidden;
+    font-size: 3rem !important;
+  }
+
+  .alert-sub-title.sc-ion-alert-ios {
+    // color: var(--ion-color-step-600, #666666);
+    margin: 10px 0px 0px 0px;
+    font-size:40px;
+  }
+
+  .alert-message.sc-ion-alert-ios {
+    margin: 40px 0px 40px 0px;
+    font-size: 30px;
+  }
+
+  .alert-button.sc-ion-alert-ios {
+  font-size: 30px;
+  }
+
+  .alert-sub-title.sc-ion-alert-md {
+  // color: var(--ion-color-step-600, #666666);
+    margin: 10px 0px 0px 0px;
+    font-size:40px;
+  }
+
+  .alert-message.sc-ion-alert-md {
+    margin: 40px 0px 40px 0px;
+    font-size: 30px;
+  }
+
+  .alert-button.sc-ion-alert-md {
+  font-size: 30px;
+  }
+
+  .div_style{
+    padding-top: 30px;
+    width: 100%;
+    // height: 160px;
+    height: 190px;
+    font-size: 30px;
+    font-weight: bold;
+    color: #222428;
+  }
+
+  .version{
+    padding: 8px;
+    font-size: 1.5em;
+    color: #8d8d8d;
+  }
+
+  .rembermetext{
+   color: #8d8d8d;
+  }
+
+
+  ion-toggle {
+   zoom: 1.8;
+  }
+
+  .forgot{
+    color: #000000;
+    font-size:  2em !important;
+  }
+
+  .light_text{
+   font-size:2em;
+  }
+
+  .username_mobile{
+    margin-right: 10px;
+    color:#000000;
+    display: none;
+  }
+
+  .username_mobile2{
+    margin-right: 20px;
+    color:#ffffff;
+    display: inline-flex;
+  }
+  
+  .loginstyle{
+  //  margin: 20px 30px;
+   padding: 30px;
+   border: 3px solid rgb(230, 229, 229);
+   border-radius: 10px;
+  }
+ 
+   .table_coulm_668{
+    display:block ;
+   }
+
+   .table_coulm{
+    display:none ;
+   }
+   .card_font{
+    font-size: 15px;
+   }
+
+   .icon_style{
+    font-size: 25px;
+    }
+
+    .sigin-button {
+      width: 100%;
+      --background: var(--ion-color-primary);
+      font-size:25px;
+      letter-spacing: 1px;
+      font-family: "Open Sans", sans-serif;
+      font-weight: 400;
+      height: 55px;
+    }
+
+    .forgot-password-title {
+      color: #000;
+      font-family: "Open Sans", sans-serif;
+      font-weight: 600;
+      margin-left: 20px;
+      font-size:30px;
+    }
+
+    .red_color{
+      color:red
+    }
+
+    .text_uppercase{
+      text-transform:uppercase;
+    }
+
+    .upload_img{
+      width: 380px;
+      height:300px;
+    }
+
+    .image_dle{
+      position: absolute;
+      right: 10px;
+      color: #f4f5f8;
+      font-size: 50px;
+     }
+
+
+}

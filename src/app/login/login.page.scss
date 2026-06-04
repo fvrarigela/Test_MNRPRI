@@ -1,0 +1,133 @@
+
+ion-content{
+    // --background: linear-gradient(to left bottom, #fdfbfb, #f9f7f8, #f4f4f5, #f0f0f2, #ebedee)!important; 
+     --background:#ffffff;
+     }
+  
+
+  
+  .login-logo {
+    width: 200px;
+    object-fit: cover;
+    margin: 2rem 0;
+    margin-bottom: 5px;
+  }
+  
+  
+  
+  .login-title {
+    color: #1e2432;
+    font-family: "Open Sans", sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    margin-top: 10px;
+  }
+  
+  .login-subtitle {
+    color: #000;
+    font-family: "Open Sans", sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 14px;
+    font-weight: 600;
+    margin: unset;
+    margin-bottom: 3rem;
+  }
+  
+ 
+  
+  
+  .sigin-button {
+    width: 100%;
+    // --background: #11ac6a;
+    --background: var(--ion-color-primary);
+    text-transform: uppercase;
+    font-size: 15px;
+    letter-spacing: 1px;
+    font-family: "Open Sans", sans-serif;
+    font-weight: 400;
+    height: 40px;
+   
+    // margin-bottom: 2rem;
+  }
+  
+  
+  ion-input{
+    --background:transparent;
+  }
+  
+  .input-item{
+   
+    --min-height:6.002vh;
+    
+    // --background: rgba(255, 255, 255, 0.952); 
+    --background: #edf6f6;
+    --border-color:transparent;
+      border-radius:1.5vh;
+      // border-radius:4.201vh;
+      --color:rgb(0, 0, 0);
+  }
+  
+  .input-item-toggle{
+   --border-color:transparent;
+     }
+  
+  .passwordstyle{
+    color:#030303;
+  }
+  
+  .create-load-input-icon {
+  
+    position: absolute;
+  
+    right: 0;
+  
+    bottom: 0px;
+    z-index: 1000;
+    // color:  var(--ion-color-primary);
+    font-size: 40px;
+  
+  }
+  
+  .singup_text{
+    font-size: 16px;font-weight: 700;
+    // color: var(--ion-color-primary);
+  }
+  // .remberme_text{
+  //   // color: var(--ion-color-medium);
+  //   font-size: 15px;
+  // }
+  
+  .header-ios ion-toolbar:last-child {
+    --border-width: 0;
+  }
+  
+  ion-toolbar {
+    --background: transparent;
+    --ion-color-base: transparent !important;
+  }
+
+  .background 
+  {
+      // background-image:linear-gradient(rgba(255, 255, 255, 0.863),rgba(255, 255, 255, 0.863)), url('../../assets/imgs/logo_latest.jpg');
+    background-image:linear-gradient(rgba(255, 255, 255, 0.644),rgba(255, 255, 255, 0.705)), url('../../assets/imgs/logo_latest.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    height:290px;
+    background-position: center;
+    // box-shadow: 0px 4px 18px -6px rgba(32, 32, 32, 0.38);
+  }
+
+  .boxstyle{
+    margin: 30px 20px;
+    font-size: 50px; font-weight: bold;
+    // box-shadow: 0px 9px 9px -1px rgba(0,0,0,0.13);
+  }
+     
+     
+
+
+      

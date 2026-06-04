@@ -1,0 +1,160 @@
+<!-- <ion-app>
+  <ion-router-outlet></ion-router-outlet>
+</ion-app> -->
+<!-- <ion-app>
+  
+
+    <ion-menu contentId="main-content" >
+      <ion-header>
+        <ion-toolbar class="new-background-color">
+          <ion-title> <i>FlexiVan PRI</i> </ion-title>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content>
+
+        <ion-list id="inbox-list">
+          <ion-list-header><div  style="font-size: 30px; font-weight: bold;">
+            <i>FlexiVan PRI</i> 
+             
+          </div></ion-list-header>
+          <br> <br>
+          <ion-note>MNR@Flexivan.com</ion-note>
+
+          <ion-menu-toggle auto-hide="false" *ngFor="let p of appPages; let i = index">
+            <ion-item (click)="selectedIndex = i" routerDirection="root" [routerLink]="[p.url]" lines="none"
+              detail="false" [class.selected]="selectedIndex == i">
+              <ion-icon slot="start" [ios]="p.icon + '-outline'" [md]="p.icon + '-sharp'"></ion-icon>
+              <ion-label>{{ p.title }}</ion-label>
+            </ion-item>
+          </ion-menu-toggle>
+        </ion-list>
+
+     
+
+      </ion-content>
+
+    </ion-menu>
+
+    <ion-router-outlet id="content" main  [swipeGesture]="false"></ion-router-outlet>
+
+  
+</ion-app> -->
+
+<!-- 
+<ion-app>
+    <ion-split-pane contentId="main-content">
+
+        <ion-menu contentId="main-content" type="overlay">
+            <ion-header>
+                <ion-toolbar>
+                    <ion-img  src="assets/ExpressFF.png" class="login-logo"></ion-img>
+                 
+                </ion-toolbar>
+            </ion-header>
+          <ion-content>
+    
+            <ion-list id="inbox-list">
+                  <ion-menu-toggle auto-hide="false" *ngFor="let p of appPages; let i = index">
+                      <ion-item (click)="selectedIndex = i" routerDirection="root" [routerLink]="[p.url]" lines="none"
+                        detail="false" [class.selected]="selectedIndex == i">
+                        <ion-icon slot="start" [ios]="p.icon + '-outline'" [md]="p.icon + '-sharp'"></ion-icon>
+                        <ion-label>{{ p.title }}</ion-label>
+                      </ion-item>
+                  </ion-menu-toggle>
+            </ion-list>
+    
+          </ion-content>
+    
+        </ion-menu>
+    
+          <ion-router-outlet id="main-content"></ion-router-outlet>
+    </ion-split-pane>
+</ion-app> -->
+
+<ion-app>
+  <ion-menu contentId="content" >
+  
+    <ion-header>
+      <ion-toolbar class="new-background-color">
+        <ion-title mode="ios" style="font-size: 30px;">{{'Menu' | translate}}</ion-title>
+      </ion-toolbar>
+    </ion-header>
+  
+    <ion-content>
+  
+      <div *ngFor="let p of appPages">
+        
+    
+              <ion-menu-toggle *ngIf="p.url"  >
+                <ion-item class="label_text" [routerLink]="p.url"  routerLinkActive="active">
+                  <ion-icon [name]="p.icon" class="side_icon" slot="start"></ion-icon>
+                  <ion-label >
+                    {{ p.title | translate }}
+                  </ion-label>
+                </ion-item>
+              </ion-menu-toggle>
+  
+              <ion-item class="label_text" class="label_text" button *ngIf="p.children?.length > 0" (click)="p.open = !p.open" [class.parent-active]="p.open" detail="false">
+                <ion-icon slot="start"  mode="ios" name="arrow-forward" class="side_icon"  *ngIf="!p.open"></ion-icon>
+                <ion-icon slot="start"  mode="ios" name="arrow-down"  class="side_icon"  *ngIf="p.open"></ion-icon>
+                <ion-label >{{ p.title | translate}}</ion-label>
+              </ion-item>
+            
+              <ion-list *ngIf="p.open" style="padding: 0px 10px 0px 20px;">
+  
+                    <ion-menu-toggle>
+                      <ion-item  class="label_text" *ngFor="let sub of p.children; let i = index" class="sub-item"  routerDirection="root"
+                        routerLinkActive="active" (click)="languageChanged(sub.url,i)">
+  
+                        <ion-icon [name]="sub.icon" slot="start"></ion-icon>
+                        <ion-label [ngClass]="i == lan_ind ? ' lan_change ':' lan_defalut ' " >
+                            <ion-icon slot="start" name="arrow-forward" ></ion-icon>
+                            {{ sub.title | translate }} 
+                        </ion-label>
+                        <!-- [ngClass]=" -->
+                      </ion-item>
+                    </ion-menu-toggle>
+  
+              </ion-list>
+  
+             
+  
+      </div>
+      <ion-menu-toggle >
+        <ion-item class="label_text" (click)="gotohelp()"  routerLinkActive="active">
+          <ion-icon name="help-circle-outline" class="side_icon" slot="start"></ion-icon>
+          <ion-label>
+          {{'help' | translate}}
+          </ion-label>
+        </ion-item>
+      </ion-menu-toggle>
+      <div class="theme_lable">
+        <ion-label >{{'themes' | translate}}</ion-label>
+      </div>
+      
+      <div class="container">
+        
+        <div class="inner" *ngFor="let C of color_themes;let i = index" (click)="setTheme(C,i)">
+   
+          <div class="color" [style.background]="C.p_color"   >
+                 
+          </div >
+          <!-- <div class="ion-text-center">{{C.name}} </div> -->
+         </div>
+  
+      </div>
+    
+      
+  
+    
+    </ion-content>
+    <div style="margin: 0px 0px 10px 10px;" class="ion-text-center"> 
+      <span>FlexiVan PRI</span>
+      <!-- <ion-img  src="assets/imgs/ExpressFF.png" class="login-logo"></ion-img> -->
+    </div>
+   
+  </ion-menu>
+  
+  <ion-router-outlet id="content" main  [swipeGesture]="false"></ion-router-outlet>
+  </ion-app>

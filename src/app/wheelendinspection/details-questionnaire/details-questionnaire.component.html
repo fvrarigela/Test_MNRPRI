@@ -1,0 +1,897 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <!-- <ion-buttons slot="start">
+      <ion-back-button
+        text="Back"
+        defaultHref="/wheelendinspection/details">
+      </ion-back-button>
+    </ion-buttons> -->
+    <ion-title mode="ios">Detail Questionnaire</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content fullscreen>
+  <form [formGroup]="questionsForm" *ngIf="questions?.length">
+<!-- Q1 -->
+  <ion-item lines="none">
+    <ion-label>{{questions[0]?.QDesc}}<span class="star">*</span></ion-label>
+  </ion-item>
+  <ion-row>
+  <ion-col size="6" style="margin-top: 12px;">
+    <ion-item
+      lines="none"
+      class="checkbox-row"
+      (click)="selectYesNo('hubcapClean', 'Y')">
+
+      <ion-checkbox
+        mode="md"
+        class="custom-check"
+        [checked]="questionsForm.get('hubcapClean')?.value === 'Y'">
+      </ion-checkbox>
+
+      <ion-label class="label-lines">Yes</ion-label>
+    </ion-item>
+  </ion-col>
+
+  <ion-col size="6" style="margin-top: 12px;">
+    <ion-item
+      lines="none"
+      class="checkbox-row"
+      (click)="selectYesNo('hubcapClean', 'N')">
+
+      <ion-checkbox
+        mode="md"
+        class="custom-check"
+        [checked]="questionsForm.get('hubcapClean')?.value === 'N'">
+      </ion-checkbox>
+
+      <ion-label class="label-lines">No</ion-label>
+    </ion-item>
+  </ion-col>
+
+</ion-row>
+<ion-note color="danger"
+  *ngIf="questionsForm.get('hubcapClean')?.touched &&
+         questionsForm.get('hubcapClean')?.invalid">
+  Selection required
+</ion-note>
+
+<!-- Q2 -->
+  <ion-item lines="none">
+    <ion-label>{{questions[1]?.QDesc}}<span class="star">*</span></ion-label>
+  </ion-item>
+  <ion-row>
+  <ion-col size="6" style="margin-top: 12px;">
+    <ion-item
+      lines="none"
+      class="checkbox-row"
+      (click)="selectYesNo('wheelSseals', 'Y')">
+
+      <ion-checkbox
+        mode="md"
+        class="custom-check"
+        [checked]="questionsForm.get('wheelSseals')?.value === 'Y'">
+      </ion-checkbox>
+
+      <ion-label class="label-lines">Yes</ion-label>
+    </ion-item>
+  </ion-col>
+
+  <ion-col size="6" style="margin-top: 12px;">
+    <ion-item
+      lines="none"
+      class="checkbox-row"
+      (click)="selectYesNo('wheelSseals', 'N')">
+
+      <ion-checkbox
+        mode="md"
+        class="custom-check"
+        [checked]="questionsForm.get('wheelSseals')?.value === 'N'">
+      </ion-checkbox>
+
+      <ion-label class="label-lines">No</ion-label>
+    </ion-item>
+  </ion-col>
+
+</ion-row>
+<ion-note color="danger"
+  *ngIf="questionsForm.get('wheelSseals')?.touched &&
+         questionsForm.get('wheelSseals')?.invalid">
+  Selection required
+</ion-note>
+
+<!-- Q3 -->
+  <ion-item lines="none">
+    <ion-label>{{questions[2]?.QDesc}}<span class="star">*</span></ion-label>
+  </ion-item>
+  <ion-row>
+  <ion-col size="6" style="margin-top: 12px;">
+    <ion-item
+      lines="none"
+      class="checkbox-row"
+      (click)="selectYesNo('hubcapLock', 'Y')">
+
+      <ion-checkbox
+        mode="md"
+        class="custom-check"
+        [checked]="questionsForm.get('hubcapLock')?.value === 'Y'">
+      </ion-checkbox>
+
+      <ion-label class="label-lines">Yes</ion-label>
+    </ion-item>
+  </ion-col>
+
+  <ion-col size="6" style="margin-top: 12px;">
+    <ion-item
+      lines="none"
+      class="checkbox-row"
+      (click)="selectYesNo('hubcapLock', 'N')">
+
+      <ion-checkbox
+        mode="md"
+        class="custom-check"
+        [checked]="questionsForm.get('hubcapLock')?.value === 'N'">
+      </ion-checkbox>
+
+      <ion-label class="label-lines">No</ion-label>
+    </ion-item>
+  </ion-col>
+
+</ion-row>
+<ion-note color="danger"
+  *ngIf="questionsForm.get('hubcapLock')?.touched &&
+         questionsForm.get('hubcapLock')?.invalid">
+  Selection required
+</ion-note>
+
+<!-- Q4 -->
+  <ion-item lines="none">
+    <ion-label>{{questions[3]?.QDesc}}<span class="star">*</span></ion-label>
+  </ion-item>
+  <ion-row>
+  <ion-col size="6" style="margin-top: 12px;">
+    <ion-item
+      lines="none"
+      class="checkbox-row"
+      (click)="selectYesNo('hubcapNew', 'Y')">
+
+      <ion-checkbox
+        mode="md"
+        class="custom-check"
+        [checked]="questionsForm.get('hubcapNew')?.value === 'Y'">
+      </ion-checkbox>
+
+      <ion-label class="label-lines">Yes</ion-label>
+    </ion-item>
+  </ion-col>
+
+  <ion-col size="6" style="margin-top: 12px;">
+    <ion-item
+      lines="none"
+      class="checkbox-row"
+      (click)="selectYesNo('hubcapNew', 'N')">
+
+      <ion-checkbox
+        mode="md"
+        class="custom-check"
+        [checked]="questionsForm.get('hubcapNew')?.value === 'N'">
+      </ion-checkbox>
+
+      <ion-label class="label-lines">No</ion-label>
+    </ion-item>
+  </ion-col>
+
+</ion-row>
+<ion-note color="danger"
+  *ngIf="questionsForm.get('hubcapNew')?.touched &&
+         questionsForm.get('hubcapNew')?.invalid">
+  Selection required
+</ion-note>
+<!-- Q4 sub question -->
+ <ion-item lines="none" *ngIf="questionsForm.get('hubcapNew')?.value === 'Y'">
+    <ion-label>Stemco<span class="star">*</span></ion-label>
+  </ion-item>
+  <ion-row *ngIf="questionsForm.get('hubcapNew')?.value === 'Y'">
+  <ion-col size="6" style="margin-top: 12px;">
+    <ion-item
+      lines="none"
+      class="checkbox-row"
+      (click)="selectYesNo('stemco', 'Y')">
+
+      <ion-checkbox
+        mode="md"
+        class="custom-check"
+        [checked]="questionsForm.get('stemco')?.value === 'Y'">
+      </ion-checkbox>
+
+      <ion-label class="label-lines">Yes</ion-label>
+    </ion-item>
+  </ion-col>
+
+  <ion-col size="6" style="margin-top: 12px;">
+    <ion-item
+      lines="none"
+      class="checkbox-row"
+      (click)="selectYesNo('stemco', 'N')">
+
+      <ion-checkbox
+        mode="md"
+        class="custom-check"
+        [checked]="questionsForm.get('stemco')?.value === 'N'">
+      </ion-checkbox>
+
+      <ion-label class="label-lines">No</ion-label>
+    </ion-item>
+  </ion-col>
+
+</ion-row>
+<ion-note color="danger"
+  *ngIf="questionsForm.get('stemco')?.touched &&
+         questionsForm.get('stemco')?.invalid">
+  Selection required
+</ion-note>
+<!-- Q5 -->
+<ion-item lines="none">
+    <ion-label>{{questions[4]?.QDesc}}<span class="star">*</span></ion-label>
+  </ion-item>
+  <ion-row>
+  <ion-col size="6" style="margin-top: 12px;">
+    <ion-item
+      lines="none"
+      class="checkbox-row"
+      (click)="selectYesNo('newHubcapGasket', 'Y')">
+
+      <ion-checkbox
+        mode="md"
+        class="custom-check"
+        [checked]="questionsForm.get('newHubcapGasket')?.value === 'Y'">
+      </ion-checkbox>
+
+      <ion-label class="label-lines">Yes</ion-label>
+    </ion-item>
+  </ion-col>
+
+  <ion-col size="6" style="margin-top: 12px;">
+    <ion-item
+      lines="none"
+      class="checkbox-row"
+      (click)="selectYesNo('newHubcapGasket', 'N')">
+
+      <ion-checkbox
+        mode="md"
+        class="custom-check"
+        [checked]="questionsForm.get('newHubcapGasket')?.value === 'N'">
+      </ion-checkbox>
+
+      <ion-label class="label-lines">No</ion-label>
+    </ion-item>
+  </ion-col>
+
+</ion-row>
+<ion-note color="danger"
+  *ngIf="questionsForm.get('newHubcapGasket')?.touched &&
+         questionsForm.get('newHubcapGasket')?.invalid">
+  Selection required
+</ion-note>
+
+<!-- Q6 -->
+<ion-item lines="none">
+    <ion-label>{{questions[5]?.QDesc}}<span class="star">*</span></ion-label>
+  </ion-item>
+  <ion-row>
+  <ion-col size="6" style="margin-top: 12px;">
+    <ion-item
+      lines="none"
+      class="checkbox-row"
+      (click)="selectYesNo('gasketMatingSurface', 'Y')">
+
+      <ion-checkbox
+        mode="md"
+        class="custom-check"
+        [checked]="questionsForm.get('gasketMatingSurface')?.value === 'Y'">
+      </ion-checkbox>
+
+      <ion-label class="label-lines">Yes</ion-label>
+    </ion-item>
+  </ion-col>
+
+  <ion-col size="6" style="margin-top: 12px;">
+    <ion-item
+      lines="none"
+      class="checkbox-row"
+      (click)="selectYesNo('gasketMatingSurface', 'N')">
+
+      <ion-checkbox
+        mode="md"
+        class="custom-check"
+        [checked]="questionsForm.get('gasketMatingSurface')?.value === 'N'">
+      </ion-checkbox>
+
+      <ion-label class="label-lines">No</ion-label>
+    </ion-item>
+  </ion-col>
+
+</ion-row>
+<ion-note color="danger"
+  *ngIf="questionsForm.get('gasketMatingSurface')?.touched &&
+         questionsForm.get('gasketMatingSurface')?.invalid">
+  Selection required
+</ion-note>
+
+<!-- Q7 -->
+<ion-item lines="none">
+    <ion-label>{{questions[6]?.QDesc}}<span class="star">*</span></ion-label>
+  </ion-item>
+  <ion-row>
+  <ion-col size="6" style="margin-top: 12px;">
+    <ion-item
+      lines="none"
+      class="checkbox-row"
+      (click)="selectYesNo('outerJamNutTorque', 'Y')">
+
+      <ion-checkbox
+        mode="md"
+        class="custom-check"
+        [checked]="questionsForm.get('outerJamNutTorque')?.value === 'Y'">
+      </ion-checkbox>
+
+      <ion-label class="label-lines">Yes</ion-label>
+    </ion-item>
+  </ion-col>
+
+  <ion-col size="6" style="margin-top: 12px;">
+    <ion-item
+      lines="none"
+      class="checkbox-row"
+      (click)="selectYesNo('outerJamNutTorque', 'N')">
+
+      <ion-checkbox
+        mode="md"
+        class="custom-check"
+        [checked]="questionsForm.get('outerJamNutTorque')?.value === 'N'">
+      </ion-checkbox>
+
+      <ion-label class="label-lines">No</ion-label>
+    </ion-item>
+  </ion-col>
+
+</ion-row>
+<ion-note color="danger"
+  *ngIf="questionsForm.get('outerJamNutTorque')?.touched &&
+         questionsForm.get('outerJamNutTorque')?.invalid">
+  Selection required
+</ion-note>
+
+<!-- 8 -->
+<ion-item lines="none">
+    <ion-label>{{questions[7]?.QDesc}}<span class="star">*</span></ion-label>
+  </ion-item>
+  <ion-row>
+  <ion-col size="6" style="margin-top: 12px;">
+    <ion-item
+      lines="none"
+      class="checkbox-row"
+      (click)="selectYesNo('innerAdjustingNutMoves', 'Y')">
+
+      <ion-checkbox
+        mode="md"
+        class="custom-check"
+        [checked]="questionsForm.get('innerAdjustingNutMoves')?.value === 'Y'">
+      </ion-checkbox>
+
+      <ion-label class="label-lines">Yes</ion-label>
+    </ion-item>
+  </ion-col>
+
+  <ion-col size="6" style="margin-top: 12px;">
+    <ion-item
+      lines="none"
+      class="checkbox-row"
+      (click)="selectYesNo('innerAdjustingNutMoves', 'N')">
+
+      <ion-checkbox
+        mode="md"
+        class="custom-check"
+        [checked]="questionsForm.get('innerAdjustingNutMoves')?.value === 'N'">
+      </ion-checkbox>
+
+      <ion-label class="label-lines">No</ion-label>
+    </ion-item>
+  </ion-col>
+
+</ion-row>
+<ion-note color="danger"
+  *ngIf="questionsForm.get('innerAdjustingNutMoves')?.touched &&
+         questionsForm.get('innerAdjustingNutMoves')?.invalid">
+  Selection required
+</ion-note>
+
+<!-- 9 -->
+<ion-item lines="none">
+    <ion-label>{{questions[8]?.QDesc}}<span class="star">*</span></ion-label>
+  </ion-item>
+  <ion-row>
+  <ion-col size="6" style="margin-top: 12px;">
+    <ion-item
+      lines="none"
+      class="checkbox-row"
+      (click)="selectYesNo('innerAdjustingNutHits', 'Y')">
+
+      <ion-checkbox
+        mode="md"
+        class="custom-check"
+        [checked]="questionsForm.get('innerAdjustingNutHits')?.value === 'Y'">
+      </ion-checkbox>
+
+      <ion-label class="label-lines">Yes</ion-label>
+    </ion-item>
+  </ion-col>
+
+  <ion-col size="6" style="margin-top: 12px;">
+    <ion-item
+      lines="none"
+      class="checkbox-row"
+      (click)="selectYesNo('innerAdjustingNutHits', 'N')">
+
+      <ion-checkbox
+        mode="md"
+        class="custom-check"
+        [checked]="questionsForm.get('innerAdjustingNutHits')?.value === 'N'">
+      </ion-checkbox>
+
+      <ion-label class="label-lines">No</ion-label>
+    </ion-item>
+  </ion-col>
+
+</ion-row>
+<ion-note color="danger"
+  *ngIf="questionsForm.get('innerAdjustingNutHits')?.touched &&
+         questionsForm.get('innerAdjustingNutHits')?.invalid">
+  Selection required
+</ion-note>
+
+<!-- Q10 -->
+    <ion-item>
+      <ion-label position="floating">
+        {{questions[9]?.QDesc}} <span class="star">*</span>
+      </ion-label>
+      <ion-textarea
+        rows="4"
+        formControlName="tarquecomments"
+        placeholder="max 3000 characters...">
+      </ion-textarea>
+    </ion-item>
+
+    <ion-note color="medium" style="margin-left: 20px;">
+      {{ questionsForm.get('tarquecomments')?.value?.length || 0 }} / 3000
+    </ion-note>
+
+    <ion-note color="danger"
+      *ngIf="questionsForm.get('tarquecomments')?.touched && questionsForm.get('tarquecomments')?.invalid && questionsForm.get('tarquecomments')?.errors?.whitespace">
+      max 3000 characters
+    </ion-note>
+
+<!-- Q11 -->
+    <ion-item>
+      <ion-label position="floating">
+        {{questions[10]?.QDesc}}<span class="star">*</span>
+      </ion-label>
+      <ion-input
+        type="number"
+        placeholder="Max 999"
+        formControlName="torqueReading">
+      </ion-input>
+    </ion-item>
+
+    <ion-note color="danger"
+      *ngIf="questionsForm.get('torqueReading')?.hasError('max')">
+      Max value is 999
+    </ion-note>
+    <ion-note color="danger" *ngIf="questionsForm.get('torqueReading')?.hasError('twoDecimal')">
+    Only up to 2 decimal places allowed
+    </ion-note>
+
+   <!-- Q12 -->
+    <ion-item>
+      <ion-label position="floating">
+      {{questions[11]?.QDesc}}<span class="star">*</span>
+      </ion-label>
+      <ion-input
+        type="number"
+        inputmode="decimal"
+        step="0.001"
+        formControlName="wheelEndPlay">
+      </ion-input>
+    </ion-item>
+
+    <ion-note color="danger" *ngIf="questionsForm.get('wheelEndPlay')?.errors">
+
+      <p *ngIf="questionsForm.get('wheelEndPlay')?.hasError('outOfRange')">
+        Value must be between 0.001 and 0.005 inches
+      </p>
+
+      <p *ngIf="questionsForm.get('wheelEndPlay')?.hasError('decimalLimit')">
+        Maximum 3 decimal places allowed
+      </p>
+
+    </ion-note>
+
+<!-- 13 -->
+<ion-item lines="none">
+    <ion-label>{{questions[12]?.QDesc}}<span class="star">*</span></ion-label>
+  </ion-item>
+  <ion-row>
+  <ion-col size="6" style="margin-top: 12px;">
+    <ion-item
+      lines="none"
+      class="checkbox-row"
+      (click)="selectYesNo('bearingspacked', 'Y')">
+
+      <ion-checkbox
+        mode="md"
+        class="custom-check"
+        [checked]="questionsForm.get('bearingspacked')?.value === 'Y'">
+      </ion-checkbox>
+
+      <ion-label class="label-lines">Yes</ion-label>
+    </ion-item>
+  </ion-col>
+
+  <ion-col size="6" style="margin-top: 12px;">
+    <ion-item
+      lines="none"
+      class="checkbox-row"
+      (click)="selectYesNo('bearingspacked', 'N')">
+
+      <ion-checkbox
+        mode="md"
+        class="custom-check"
+        [checked]="questionsForm.get('bearingspacked')?.value === 'N'">
+      </ion-checkbox>
+
+      <ion-label class="label-lines">No</ion-label>
+    </ion-item>
+  </ion-col>
+
+</ion-row>
+<ion-note color="danger"
+  *ngIf="questionsForm.get('bearingspacked')?.touched &&
+         questionsForm.get('bearingspacked')?.invalid">
+  Selection required
+</ion-note>
+
+<!-- 14 -->
+<ion-item lines="none">
+    <ion-label>{{questions[13]?.QDesc}}<span class="star">*</span></ion-label>
+  </ion-item>
+  <ion-row>
+  <ion-col size="6" style="margin-top: 12px;">
+    <ion-item
+      lines="none"
+      class="checkbox-row"
+      (click)="selectYesNo('greaseInBearings', 'Y')">
+
+      <ion-checkbox
+        mode="md"
+        class="custom-check"
+        [checked]="questionsForm.get('greaseInBearings')?.value === 'Y'">
+      </ion-checkbox>
+
+      <ion-label class="label-lines">Yes</ion-label>
+    </ion-item>
+  </ion-col>
+
+  <ion-col size="6" style="margin-top: 12px;">
+    <ion-item
+      lines="none"
+      class="checkbox-row"
+      (click)="selectYesNo('greaseInBearings', 'N')">
+
+      <ion-checkbox
+        mode="md"
+        class="custom-check"
+        [checked]="questionsForm.get('greaseInBearings')?.value === 'N'">
+      </ion-checkbox>
+
+      <ion-label class="label-lines">No</ion-label>
+    </ion-item>
+  </ion-col>
+
+</ion-row>
+<ion-note color="danger"
+  *ngIf="questionsForm.get('greaseInBearings')?.touched &&
+         questionsForm.get('greaseInBearings')?.invalid">
+  Selection required
+</ion-note>
+
+<!-- 15 -->
+<ion-item lines="none">
+    <ion-label>{{questions[14]?.QDesc}}<span class="star">*</span></ion-label>
+  </ion-item>
+  <ion-row>
+  <ion-col size="6" style="margin-top: 12px;">
+    <ion-item
+      lines="none"
+      class="checkbox-row"
+      (click)="selectYesNo('greaseInHubCavity', 'Y')">
+
+      <ion-checkbox
+        mode="md"
+        class="custom-check"
+        [checked]="questionsForm.get('greaseInHubCavity')?.value === 'Y'">
+      </ion-checkbox>
+
+      <ion-label class="label-lines">Yes</ion-label>
+    </ion-item>
+  </ion-col>
+
+  <ion-col size="6" style="margin-top: 12px;">
+    <ion-item
+      lines="none"
+      class="checkbox-row"
+      (click)="selectYesNo('greaseInHubCavity', 'N')">
+
+      <ion-checkbox
+        mode="md"
+        class="custom-check"
+        [checked]="questionsForm.get('greaseInHubCavity')?.value === 'N'">
+      </ion-checkbox>
+
+      <ion-label class="label-lines">No</ion-label>
+    </ion-item>
+  </ion-col>
+
+</ion-row>
+<ion-note color="danger"
+  *ngIf="questionsForm.get('greaseInHubCavity')?.touched &&
+         questionsForm.get('greaseInHubCavity')?.invalid">
+  Selection required
+</ion-note>
+
+<!-- 16 -->
+<ion-item lines="none">
+    <ion-label>{{questions[15]?.QDesc}}<span class="star">*</span></ion-label>
+  </ion-item>
+  <ion-row>
+  <ion-col size="6" style="margin-top: 12px;">
+    <ion-item
+      lines="none"
+      class="checkbox-row"
+      (click)="selectYesNo('Anysignsofgrit', 'Y')">
+
+      <ion-checkbox
+        mode="md"
+        class="custom-check"
+        [checked]="questionsForm.get('Anysignsofgrit')?.value === 'Y'">
+      </ion-checkbox>
+
+      <ion-label class="label-lines">Yes</ion-label>
+    </ion-item>
+  </ion-col>
+
+  <ion-col size="6" style="margin-top: 12px;">
+    <ion-item
+      lines="none"
+      class="checkbox-row"
+      (click)="selectYesNo('Anysignsofgrit', 'N')">
+
+      <ion-checkbox
+        mode="md"
+        class="custom-check"
+        [checked]="questionsForm.get('Anysignsofgrit')?.value === 'N'">
+      </ion-checkbox>
+
+      <ion-label class="label-lines">No</ion-label>
+    </ion-item>
+  </ion-col>
+
+</ion-row>
+<ion-note color="danger"
+  *ngIf="questionsForm.get('Anysignsofgrit')?.touched &&
+         questionsForm.get('Anysignsofgrit')?.invalid">
+  Selection required
+</ion-note>
+
+<!-- Q17 -->
+<ion-item lines="none">
+    <ion-label>{{questions[16]?.QDesc}}<span class="star">*</span></ion-label>
+  </ion-item>
+  <ion-row>
+  <ion-col size="6" style="margin-top: 12px;">
+    <ion-item
+      lines="none"
+      class="checkbox-row"
+      (click)="selectYesNo('Stemcowheel', 'Y')">
+
+      <ion-checkbox
+        mode="md"
+        class="custom-check"
+        [checked]="questionsForm.get('Stemcowheel')?.value === 'Y'">
+      </ion-checkbox>
+
+      <ion-label class="label-lines">Yes</ion-label>
+    </ion-item>
+  </ion-col>
+
+  <ion-col size="6" style="margin-top: 12px;">
+    <ion-item
+      lines="none"
+      class="checkbox-row"
+      (click)="selectYesNo('Stemcowheel', 'N')">
+
+      <ion-checkbox
+        mode="md"
+        class="custom-check"
+        [checked]="questionsForm.get('Stemcowheel')?.value === 'N'">
+      </ion-checkbox>
+
+      <ion-label class="label-lines">No</ion-label>
+    </ion-item>
+  </ion-col>
+
+</ion-row>
+<ion-note color="danger"
+  *ngIf="questionsForm.get('Stemcowheel')?.touched &&
+         questionsForm.get('Stemcowheel')?.invalid">
+  Selection required
+</ion-note>
+   
+ <!-- Q18 -->
+    <ion-item>
+      <ion-label position="floating">
+        {{questions[17]?.QDesc}}<span class="star">*</span>
+      </ion-label>
+      <ion-textarea
+        rows="4"
+        formControlName="comments"
+        placeholder="max 3000 characters...">
+      </ion-textarea>
+    </ion-item>
+
+    <ion-note color="medium" style="margin-left: 20px;">
+      {{ questionsForm.get('comments')?.value?.length || 0 }} / 3000
+    </ion-note>
+
+    <ion-note color="danger"
+      *ngIf="questionsForm.get('comments')?.touched && questionsForm.get('comments')?.invalid && questionsForm.get('comments')?.errors?.whitespace">
+      max 3000 characters
+    </ion-note>
+
+    <!-- Q19 -->
+    <ion-item lines="none" class="capture-row">
+  <ion-label>
+    {{questions[18]?.QDesc}}<span class="star">*</span>
+  </ion-label>
+
+  <div class="icon-group">
+    <!-- Gallery -->
+    <ion-icon
+      name="attach-outline"
+      class="action-icon"
+      (click)="pickFromGallery()">
+    </ion-icon>
+
+    <!-- Camera (Image) -->
+    <ion-icon
+      name="camera"
+      class="action-icon"
+      (click)="captureImage()">
+    </ion-icon>
+
+    <!-- Video -->
+    <!-- <ion-icon
+      name="videocam"
+      class="action-icon video"
+      (click)="captureVideo()">
+    </ion-icon> -->
+  </div>
+</ion-item>
+
+    <ion-note color="medium" style="margin-left: 20px;">
+      Images captured: {{ images.length }} (Minimum 3 pictures)
+    </ion-note>
+
+    <!-- <ion-note color="danger" *ngIf="images.length < 3" style="text-align: justify;">
+      Minimum 3 images required
+    </ion-note> -->
+    <ion-note color="danger" *ngIf="images.length >5">
+      Maximum 5 images allowed
+    </ion-note>
+
+<ion-row>
+  <ion-col size="6" *ngFor="let img of imageLists;let i=index;"  >
+    <div class="image-container">
+      <ion-icon class="image-delete-icon" *ngIf="img.url != '' " name="close-circle-outline"  (click)="delete_img_alert(i)"></ion-icon> 
+      <img  class="upload_img"  *ngIf="img.url != '' "   [src]="img.url" />
+    </div>
+  </ion-col>
+</ion-row>
+
+
+    <!-- Q20-->
+    <ion-item lines="none" class="ion-margin-top">
+      <ion-label>{{questions[19]?.QDesc}}<span class="star">*</span></ion-label>
+    </ion-item>
+
+    <ion-grid>
+      <ion-row>
+        <ion-col size="6">
+          <ion-item lines="none" (click)="selectPassed('Y')">
+            <ion-checkbox
+              slot="start"
+               class="custom-check"
+              [checked]="questionsForm.value.passedInspection === 'Y'">
+            </ion-checkbox>
+            <ion-label>YES</ion-label>
+          </ion-item>
+        </ion-col>
+
+        <ion-col size="6">
+          <ion-item lines="none" (click)="selectPassed('N')">
+            <ion-checkbox
+              slot="start"
+               class="custom-check"
+              [checked]="questionsForm.value.passedInspection === 'N'">
+            </ion-checkbox>
+            <ion-label>NO</ion-label>
+          </ion-item>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+    <ion-note color="danger"
+      *ngIf="questionsForm.get('passedInspection')?.touched && questionsForm.get('passedInspection')?.invalid">
+      Selection required
+    </ion-note>
+
+    <!-- Q21 -->
+    <ion-label class="ion-margin-top" style="margin-left: 20px;margin-top: 20px;">{{questions[20]?.QDesc}}<span class="star">*</span></ion-label>
+    <div class="signature-pad" style="margin-left: 20px;">
+      <div class="sign-text">Sign in the box below</div>
+      <canvas class="signature-pad-canvas" #sPad  style="touch-action: none;" ></canvas>
+      
+   </div>
+<ion-row class="ion-margin-top">
+   <ion-col size="1"></ion-col>
+  <ion-col size="4">
+    <ion-button
+  size="small"
+  color="danger"
+  expand="block"
+  (click)="clearSignature()">
+  Clear Signature
+</ion-button>
+   </ion-col>
+<ion-col size="8" class="ion-text-end">
+    <ion-note color="danger"
+      *ngIf="questionsForm.get('signature')?.touched && questionsForm.get('signature')?.invalid
+      || questionsForm.submitted">
+      Signature is required
+    </ion-note>
+</ion-col>
+</ion-row>
+  </form>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <ion-grid>
+      <ion-row>
+        <ion-col size="3">
+           <ion-button expand="block" class="sigin-button" type="button" (click)="exit()">
+            Exit
+          </ion-button>
+        </ion-col>
+
+        <ion-col size="9">
+          <ion-button
+            expand="block"
+            class="sigin-button"
+            (click)="submitFinal()">
+            Submit Inspection
+          </ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-toolbar>
+</ion-footer>

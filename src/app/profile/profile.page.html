@@ -1,0 +1,63 @@
+<ion-header >
+  <ion-toolbar color="primary" >
+  
+    <ion-buttons  slot="start">
+      <ion-back-button class="button-native" text="{{ 'back' | translate }}" defaultHref="/tabsModule/tabs/home"></ion-back-button>
+   </ion-buttons>
+
+    <ion-title mode="ios" >
+      Profile
+    </ion-title>
+    
+    <!-- <ion-buttons slot="end">
+        <ion-button style="font-size: 30px;" shape="round" size="small" fill="clear"  >
+          <ion-icon  name="bulb-outline"  style="font-size: x-large" ></ion-icon>
+        </ion-button>
+    </ion-buttons> -->
+    
+  </ion-toolbar>
+
+</ion-header>
+
+<ion-content>
+  <div class="container">
+    <form [formGroup]="profile_form" autocomplete="off" (ngSubmit)="UpdateProfile(profile_form)">
+        
+          <ion-item >
+            <ion-label class="label_text"   position="floating">{{'userid' | translate}}</ion-label>
+            <ion-input  formControlName="user_id" value=" " placeholder="{{'enter' | translate}} {{'userid' | translate}}" type="text"></ion-input>
+          </ion-item>
+
+          <ion-item >
+            <ion-label class="label_text"  position="floating">{{'firstname' | translate}}</ion-label>
+            <ion-input  formControlName="first_name" value=" " placeholder="{{'enter' | translate}} {{'firstname' | translate}}" type="text"></ion-input>
+          </ion-item>
+          
+
+          <ion-item >
+            <ion-label  class="label_text"  position="floating">{{'lastname' | translate}}</ion-label>
+            <ion-input formControlName="last_name" value=" "  type="text"  placeholder="{{'enter' | translate}} {{'lastname' | translate}}"></ion-input>
+          </ion-item>
+
+          <ion-item >
+            <ion-label  class="label_text"  position="floating">{{'displayname' | translate}}</ion-label>
+            <ion-input formControlName="displayName" value=" "  type="text"  placeholder="{{'enter' | translate}} {{'lastname' | translate}}"></ion-input>
+          </ion-item>
+
+          <ion-item >
+            <ion-label class="label_text"  position="floating">{{'emailid' | translate}}</ion-label>
+            <ion-input formControlName="email_id" value=""  placeholder="{{'enter' | translate}} {{'emailid' | translate}}" type="text"></ion-input>
+          </ion-item>
+
+          <div class="error" *ngIf="profile_form.controls['email_id'].invalid && (profile_form.controls['email_id'].dirty || profile_form.controls['email_id'].touched)" >
+          
+          <div *ngIf="profile_form.controls['email_id'].errors?.pattern">
+           {{'pleaseentervalidemail' | translate}}
+          </div>
+        </div>
+        <br><br>
+          
+          <ion-button shape="round" expand="block" [disabled]="profile_form.invalid"  class="sigin-button" type="submit"  >{{'update' | translate}}</ion-button>
+        </form>
+        </div>
+      </ion-content>

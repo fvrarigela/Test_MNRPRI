@@ -1,0 +1,130 @@
+
+<ion-header >
+  <ion-toolbar color="primary" >
+    <ion-buttons slot="start">
+          <ion-back-button  class="button-native"  text="{{ 'back' | translate }}" defaultHref="/pendingpri" ></ion-back-button>
+   </ion-buttons>
+    <ion-title mode="ios" >
+      NO WO PRI View
+     </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+   <ion-card *ngFor="let work of WorkOrderHeaderData">
+      <ion-card-content>
+         <ion-row>
+            <ion-col size-md="2"><span class="card_font"><b>Chassis#</b> <br> {{work['Equipment ID']}} </span></ion-col>
+            <ion-col size-md="6"><span class="card_font"><b>Asset ID#</b> <br> {{work['Asset ID']}} </span></ion-col>
+            <ion-col size-md="2"><span class="card_font"><b>Work Order#</b> <br> {{work['WO Number']}} </span></ion-col>
+            <ion-col size-md="2"><span class="card_font"><b>Repair DT</b> <br> {{work['Repair Date']}}</span> </ion-col>
+          </ion-row>
+
+          <ion-row>
+              <ion-col size-md="2"><span class="card_font"><b>Vendor</b> <br> {{work['Vendor']}}</span> </ion-col>
+              <ion-col size-md="6"><span class="card_font"><b>Vendor Location</b> <br> {{work['Vendor Location']}}</span> </ion-col>
+              <ion-col size-md="4"><span class="card_font"><b>Weighted Grade</b> <br> {{work['Grade']}}</span></ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col size-md="2"><span class="card_font"><b>Created DT</b> <br> {{work['Created Date']}}</span> </ion-col>
+          </ion-row>
+      </ion-card-content>
+    </ion-card>
+    <ion-row class="ion-justify-content-end">
+    <ion-col size="auto">
+      <ion-button color="primary" class="add-button"  type="button" (click)="AddNewLineItem()">
+        Add WO Line Item
+      </ion-button>
+    </ion-col>
+  </ion-row>
+    <div  style="background-color: #ffff; border-radius: 8px;margin: 10px;">
+        <ngx-datatable
+                class="material"
+                [columnMode]="ColumnMode.force"
+                [headerHeight]="50"
+                [footerHeight]="50"
+                [rowHeight]="50"
+                [scrollbarH]="true"
+                [rows]="WorkorderLineItemsData"
+                [limit]="5" 
+                [sorts]="[{prop: 'Total Cost', dir: 'desc'}]"
+                [rowClass]="getrowclass"
+              >
+              <ngx-datatable-column [sortable]="false"  [width]="60"   [frozenLeft]="true" name="Action"  prop="Action">
+                <ng-template let-row="row"    ngx-datatable-cell-template>
+                  <ion-icon name="pencil-outline" class="icon_style"  (click)="updateviewworkorderpage(row)"></ion-icon>&nbsp; &nbsp;
+                 </ng-template>
+              </ngx-datatable-column>
+               <ngx-datatable-column [sortable]="false"  [width]="50"   [frozenLeft]="true" name="Images"  prop="Images">
+              <ng-template let-row="row"    ngx-datatable-cell-template>
+                <!-- <ion-icon name="pencil-outline" class="icon_style" *ngIf="row['Exclude Flag'] != 'Y'"  (click)="updateviewworkorderpage(row)"></ion-icon>&nbsp; &nbsp; -->
+                <ion-icon name="images-outline" *ngIf="row['Image1'] != '' || row['Image2'] != '' || row['Image3'] != '' || row['Image4'] != ''" (click)="img_modal(row)" class="icon_style" ></ion-icon>
+              </ng-template>
+            </ngx-datatable-column>
+              <ngx-datatable-column name="Grade"  prop="Grade" [width]="70">
+                <ng-template let-row="row" ngx-datatable-cell-template>
+                  &nbsp; &nbsp;{{row['Grade']}}
+                </ng-template>
+              </ngx-datatable-column>
+              <ngx-datatable-column name="Category"  prop="Category"  [width]="250">
+                <ng-template let-row="row"   ngx-datatable-cell-template>
+                  <div class="textwrap"> {{row['Category']}}</div>
+                </ng-template>
+              </ngx-datatable-column>
+              <ngx-datatable-column name="Component"  prop="Component"  [width]="320">
+                <ng-template let-row="row"   ngx-datatable-cell-template>
+                  <div class="textwrap"> {{row['Component Code']}}</div>
+                </ng-template>
+              </ngx-datatable-column>
+
+              <ngx-datatable-column name="Repair"  prop="Repair" [width]="250">
+                <ng-template let-row="row" ngx-datatable-cell-template>
+                  {{row['Repair Code']}}
+                </ng-template>
+              </ngx-datatable-column>
+              
+              <ngx-datatable-column name="Dmg Location" prop="Dmg Location" [width]="300">
+                <ng-template let-row="row" ngx-datatable-cell-template>
+                  <div class="textwrap">{{row['Location Code']}}</div>
+                </ng-template>
+              </ngx-datatable-column>
+
+              <ngx-datatable-column name="Quantity" [width]="75" prop="Quantity">
+                <ng-template let-row="row" ngx-datatable-cell-template>
+                  <div class="ion-text-right">  {{row['Quantity']}}</div>
+              </ng-template>
+              </ngx-datatable-column>
+
+              <ngx-datatable-column name="Grade Comments" [width]="320" prop="comments">
+                <ng-template let-row="row" ngx-datatable-cell-template>
+                  {{row['Comments']}}
+                </ng-template>
+              </ngx-datatable-column>
+
+        </ngx-datatable>
+
+        <div  style="height: 5px;"></div>
+        
+    </div>
+   <ion-button shape="round" expand="block"   (click)="CompleteLineItems()"   class="sigin-button"   >Complete</ion-button>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar class="footer-toolbar">
+    <ion-grid>
+      <ion-row>
+        <ion-col size="3">
+          <ion-button expand="block" class="sigin-button" type="button" (click)="exit()">
+            Exit
+          </ion-button>
+        </ion-col>
+        <ion-col size="6"></ion-col>
+        <ion-col size="3">
+          <!-- <ion-button expand="block" class="sigin-button" type="button" (click)="next()">
+            Next
+          </ion-button> -->
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-toolbar>
+</ion-footer>

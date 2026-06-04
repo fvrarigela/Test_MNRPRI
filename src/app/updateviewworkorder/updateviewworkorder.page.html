@@ -1,0 +1,165 @@
+
+<ion-header >
+  <ion-toolbar color="primary" >
+    <ion-buttons slot="start">
+      <ion-icon name="close-circle-outline" style="font-size: 50px;" (click)="closeModel('close')"></ion-icon>
+    </ion-buttons>
+    <ion-title mode="ios" >
+      {{'updateviewworkorder' | translate}}
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <ion-card  *ngFor="let item of itemsdata">
+      <ion-card-content>
+        <ion-row>
+            <ion-col size="3"><b>Component</b> <br> {{item.Component}} </ion-col>
+            <ion-col size="3"><b>Repair</b> <br> {{item.Repair}} </ion-col>
+            <ion-col size="3"><b>Damage</b> <br> {{item.Damage}} </ion-col>
+            <ion-col size="3"><b>Location</b> <br> {{item.Location}} </ion-col>
+        </ion-row>
+
+        <ion-row>
+            
+            
+            <ion-col size="3"><b>Labor Hours</b> <br> {{item['Labour Hours']}} </ion-col>
+            <ion-col size="3"><b>Quantity</b> <br> {{item.Quantity}} </ion-col>
+            <ion-col size="3"><b>Labor Rate</b> <br> {{item['Labor Rate']}} </ion-col>
+            <ion-col size="3"><b>Total Labor Cost</b> <br> {{item['Total Labor Cost']}} </ion-col>
+        </ion-row>
+
+        <ion-row>
+          
+            <ion-col size="3"><b>Total Parts Cost</b> <br> {{item['Total Parts']}} </ion-col>
+         
+            <ion-col size="3"><b>Total Cost</b> <br> {{item['Total Cost']}} </ion-col>
+            <ion-col size="3"><b>Repair Date</b> <br> {{repair_date}} </ion-col>
+            <ion-col size="3"><b></b> <br> </ion-col>
+        </ion-row>
+        <ion-row>
+          <ion-col size="4">
+            <!-- <ion-thumbnail class="right-image"> -->
+              <img *ngIf="item['wo_image1'] != '' && item['wo_image1'] != null "  width="150px" height="150px" 
+              [src]="imageurl+item['wo_image1']" (click)="openImage(imageurl+item['wo_image1'])"/>
+            <!-- </ion-thumbnail> -->
+           
+          </ion-col>
+          <ion-col size="4">
+            <img *ngIf="item['wo_image2'] != ''  && item['wo_image2'] != null "  width="150px" height="150px" [src]="imageurl+item['wo_image2']" (click)="openImage(imageurl+item['wo_image2'])"/>
+          </ion-col>
+          <ion-col size="4">
+            <img *ngIf="item['wo_image3'] != ''  && item['wo_image3'] != null "  width="150px" height="150px" [src]="imageurl+item['wo_image3']" (click)="openImage(imageurl+item['wo_image3'])"/>
+          </ion-col>
+          </ion-row>
+       
+      </ion-card-content>
+  </ion-card>
+
+  <div class="container">
+
+    <form [formGroup]="updateViewWorkOrder_form" autocomplete="off" (ngSubmit)="UpdateViewWorkOrder()">
+
+        <ion-item>
+          <ion-label position="floating" >
+            {{'grade' | translate}}
+            <!-- <span style="color: red"> * </span> -->
+          </ion-label>
+        
+          <ion-select formControlName="grade"  interface="popover" >
+            <ion-select-option
+              *ngFor="let obj of gradesdata; let i = index"
+              [value]="obj.Code">
+               {{obj.Value}}
+            </ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <!-- <div>
+            <ion-item>
+              <ion-label position="floating">{{'comments' | translate}}</ion-label>
+              <ion-input type="text"  style="text-transform:uppercase" formControlName="comments"  placeholder="Search Comments"  (keyup)="getfiltercomments($event)" ></ion-input>
+            </ion-item>
+          
+            <ion-list  *ngIf="isDrp_Dwn_Enable" class="load_ft_list">
+              <ion-item *ngFor="let item of comments_filter"   (click)="chooseItem(item)" >
+                 {{ item['comments'] }}
+               </ion-item>
+            </ion-list>
+        </div> -->
+       <ion-row>
+         <ion-col size="11">
+         <ion-item>
+         <ion-label position="floating">{{'comments' | translate}}
+          </ion-label>
+           <ion-select formControlName="comments"  interface="popover">
+            <ion-select-option
+              *ngFor="let obj of commentsdata; let i = index"
+              [value]="obj.comments" >
+              {{obj.comments}}
+            </ion-select-option>
+          </ion-select>
+         </ion-item>
+          </ion-col>
+          <ion-col size="1" class="add-btn-col">
+            <ion-button
+                expand="block"
+                fill="clear"
+                size="large"
+                class="add-comment-btn"
+                (click)="openAddComment()">
+
+              <ion-icon name="add-circle"></ion-icon>
+
+            </ion-button>
+          </ion-col>
+
+        </ion-row>
+        <ion-item >
+          <ion-label position="floating">{{'Click Icon to Capture the Picture' |  translate}}</ion-label>
+          <ion-input [disabled]="disable_camera"   type="text" formControlName="chassis_pic"     placeholder="" ></ion-input>
+          <div  item-right (click)="captureImage()">
+            <ion-icon  name="camera" class="create-load-input-icon"></ion-icon>
+            
+          </div>
+          <div  item-right (click)="pickFromGallery()">
+            
+            <ion-icon name="attach-outline" class="create-load-input-icon-side"></ion-icon>
+            
+          </div>
+          <!-- <div  item-right (click)="Captureimage(1)">
+        
+          </div> -->
+        </ion-item>
+
+        
+
+          <!-- <ion-row>
+              <ion-col size="4" *ngFor="let img of imageLists;let i=index;"  >
+                <div style="position:relative;">
+                  <ion-icon class="image_dle" *ngIf="img.url != '' " name="close-circle-outline"  (click)="delete_img_alert(i)"></ion-icon> 
+                  <img  class="upload_img"  *ngIf="img.url != '' "   [src]="(img.url.indexOf('images') == 0) ? imageur2+img.url : baseurl+img.url" 
+                     (click)="openImage((img.url.indexOf('images') == 0) ? imageur2+img.url : baseurl+img.url)"/>
+                </div>
+              </ion-col>
+          </ion-row> -->
+         <ion-row>
+            <ion-col size="6" *ngFor="let img of imageLists;let i=index;"  >
+              <div style="position:relative;">
+                <ion-icon class="image_dle" *ngIf="img.url != '' " name="close-circle-outline"  (click)="delete_img_alert(i)"></ion-icon> 
+                <img  class="upload_img"  *ngIf="img.url != '' "   [src]=" img.url " 
+                (click)="openImage(img.url)"/>
+              </div>
+            </ion-col>
+         </ion-row>
+
+       <br><br>
+
+        <ion-button shape="round"  [disabled]="updateViewWorkOrder_form.invalid"  expand="block"   class="sigin-button" type="submit"  >{{'update' | translate}}</ion-button>
+        <br><br>
+    </form>
+
+    </div>
+
+</ion-content>

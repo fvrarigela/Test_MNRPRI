@@ -1,0 +1,420 @@
+
+
+<ion-header >
+    <ion-toolbar color="primary" >
+    <ion-buttons slot="start">
+        <ion-back-button class="button-native"  text="{{ 'back' | translate }}" defaultHref="/tabsModule/tabs/home"></ion-back-button>
+    </ion-buttons>
+      <ion-title mode="ios">
+          {{heading}}
+        </ion-title>
+    </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <ion-segment (ionChange)="segmentChanged($event.detail.value)" mode="md" value="summary" >
+    <ion-segment-button value="summary">
+      <ion-label>Repair Audit Summmary</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="details">
+      <ion-label>Repair Audit Details</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+
+  <div style="background-color: #ffff; border-radius: 8px;margin: 10px;">
+  <ion-grid>
+    <form [formGroup]="repairaudit_form" autocomplete="off" (ngSubmit)="filterdata(repairaudit_form)">
+     
+        
+    
+        <ion-row>
+          
+          <ion-col>
+            <ion-item>
+              <ion-label position="floating">PRI status</ion-label>
+              <ion-select interface="popover" formControlName="pristatus">
+                <ion-select-option value="A">ALL</ion-select-option>
+                <ion-select-option value="P">Pending</ion-select-option>
+                <ion-select-option value="C">Complete</ion-select-option>
+                
+              </ion-select>
+           </ion-item>
+          </ion-col>
+          <ion-col >
+            <ion-item  id="repairauditfromdate-modal" >
+              
+              <ion-label position="floating"> From Date</ion-label>
+              <ion-input    formControlName="from_date"   type="text"></ion-input>
+            </ion-item>
+            <ion-modal class="shipment-calender" trigger="repairauditfromdate-modal" mode="md">
+              <ng-template>
+                <ion-content>
+                  <ion-datetime 
+                    #repairauditfromdateTime
+                    presentation="date"
+                    size="cover"
+                    [max]="mindate"
+                    [value]="fromdateSelectValue"
+                    (ionChange)="changefromdatetime(repairauditfromdateTime.value)" >
+                      <ion-buttons slot="buttons">
+                        <ion-button (click)="fromdate_cancel()">
+                        Cancel
+                        </ion-button>
+                        <ion-button (click)="fromdate_select(repairauditfromdateTime.value)">
+                        Select
+                        </ion-button>
+                    </ion-buttons>
+                  </ion-datetime>
+                 </ion-content>
+               
+              </ng-template>
+             
+            </ion-modal>
+            
+          </ion-col>
+
+          <ion-col >
+            
+
+            <ion-item  id="repairaudittodate-modal" >
+              <ion-label position="floating"> To Date </ion-label>
+              <ion-input    formControlName="to_date"   type="text"></ion-input>
+            </ion-item>
+
+            <ion-modal class="shipment-calender" trigger="repairaudittodate-modal" mode="md">
+              <ng-template>
+                <ion-content>
+                  <ion-datetime 
+                    #repairaudittodateTime
+                    size="cover"
+                    [max]="mindate"
+                    [value]="todateSelectValue"
+                    presentation="date"
+                   
+                    (ionChange)="changetodatetime(repairaudittodateTime.value)"
+                    (ionCancel)="showtoDate = false;">
+                      <ion-buttons slot="buttons">
+                        <ion-button (click)="todate_cancel()">
+                        Cancel
+                        </ion-button>
+                        <ion-button (click)="todate_select(repairaudittodateTime.value)" >
+                        Select
+                        </ion-button>
+                    </ion-buttons>
+                  </ion-datetime>
+                </ion-content>
+              </ng-template>
+             
+            </ion-modal>
+      
+          </ion-col>
+        </ion-row>
+    
+       
+     
+    
+    <ion-row>
+      <ion-col size="6">
+        <div>
+          <ion-item>
+            <ion-label position="floating">Pool</ion-label>
+            <ion-input type="text"  style="text-transform:uppercase" formControlName="pool" value="" placeholder="Search Pool"  (keyup)="getfilterpool($event)" ></ion-input>
+          </ion-item>
+        
+          <ion-list  *ngIf="ispoolDrp_Dwn_Enable" class="load_ft_list">
+            <ion-item *ngFor="let item of pool_filter"   (click)="chooseItempool(item)" >
+  
+              {{ item['Result Name'] }}
+              
+            </ion-item>
+          </ion-list>
+      </div>
+        <!-- <ion-item>
+          <ion-label position="floating">Pool</ion-label>
+          <ion-select interface="popover" class="ion-text-wrap"  formControlName="pool">
+            <ion-select-option
+            *ngFor="let obj of poolcodedata; let i = index"
+            [value]="obj['Result Code']">
+            {{obj['Result Name'].split('-')[1]}}
+           </ion-select-option>
+          
+          </ion-select>
+        </ion-item> -->
+      </ion-col>
+    
+      <ion-col size="6">
+        <div>
+          <ion-item>
+            <ion-label position="floating">Vendor</ion-label>
+            <ion-input type="text"  style="text-transform:uppercase" formControlName="vendor" value="" placeholder="Search Vendor"  (keyup)="getfiltervendor($event)" ></ion-input>
+          </ion-item>
+        
+          <ion-list  *ngIf="isDrp_Dwn_Enable" class="load_ft_list">
+            <ion-item *ngFor="let item of vendor_filter"   (click)="chooseItemvendor(item)" >
+  
+              {{ item['Result Name'] }}
+              
+            </ion-item>
+          </ion-list>
+      </div>
+        <!-- <ion-item>
+          <ion-label position="floating">Vendor</ion-label>
+          <ion-select interface="popover" formControlName="vendor">
+            <ion-select-option
+            *ngFor="let obj of vendorcodedata; let i = index"
+            [value]="obj['Result Code']">
+            {{obj['Result Name'].split('-')[1]}}
+           </ion-select-option>
+     
+          </ion-select>
+        </ion-item> -->
+      </ion-col>
+     </ion-row>
+     <ion-row>
+        <ion-col >
+          <div  style="margin-top: 10px;">
+            <ion-button [disabled]="repairaudit_form.invalid"  expand="block"  class="sigin-button" type="submit">Filter</ion-button>
+        </div>
+        </ion-col>
+     </ion-row>
+   
+    </form>
+  </ion-grid>
+ </div>
+ 
+<div  style="background-color: #ffff; border-radius: 8px;margin: 10px;">
+
+  <ngx-datatable
+  *ngIf="showdatatable"
+  class="material"
+  [columnMode]="ColumnMode.force"
+  [headerHeight]="50"
+  [footerHeight]="50"
+  [rowHeight]="50"
+  [scrollbarH]="true"
+  [rows]="summary_rows"
+  [limit]="10" 
+  [sorts]="[{prop: 'Workorder#', dir: 'desc'}]">
+
+  <ngx-datatable-column [sortable]="false"  [width]="50"   [frozenLeft]="true">
+    <ng-template let-row="row"    ngx-datatable-cell-template>
+      <!-- <ion-icon name="pencil-outline" class="icon_style" *ngIf="row['Exclude Flag'] != 'Y'"  (click)="updateviewworkorderpage(row)"></ion-icon>&nbsp; &nbsp; -->
+      <ion-icon name="document-text-outline" *ngIf="row['Report'] != '' " (click)="viewPdf(row['Report File'])" class="icon_style"></ion-icon>
+    </ng-template>
+  </ngx-datatable-column>
+  
+  <ngx-datatable-column name="WO#"  prop="Workorder#"  [width]="260" [frozenLeft]="true">
+    <ng-template let-row="row"  ngx-datatable-cell-template>
+      {{row['Workorder#']}}
+    </ng-template>
+  </ngx-datatable-column>
+
+
+<ngx-datatable-column name="Weig Grade"  prop="Weighted Grade" [width]="140">
+  <ng-template let-row="row" ngx-datatable-cell-template>
+    <div class="ion-text-center"> {{row['Weighted Grade']}}</div> 
+  </ng-template>
+</ngx-datatable-column>
+
+
+<ngx-datatable-column name="Equipment#"  prop="Equipment#">
+  <ng-template let-row="row" ngx-datatable-cell-template>
+    {{row['Equipment#']}}
+  </ng-template>
+</ngx-datatable-column>
+
+<ngx-datatable-column name="Vendor"  prop="Vendor" [width]="400">
+  <ng-template let-row="row" ngx-datatable-cell-template>
+    {{row['Vendor']}}
+  </ng-template>
+</ngx-datatable-column>
+
+<ngx-datatable-column name="Invoice Dt"  prop="Invoice Dt">
+  <ng-template let-row="row" ngx-datatable-cell-template>
+    {{row['Invoice Dt']}}
+  </ng-template>
+</ngx-datatable-column>
+
+<ngx-datatable-column name="PRI Status"  prop="PRI Status">
+  <ng-template let-row="row" ngx-datatable-cell-template>
+    {{row['PRI Status']}}
+  </ng-template>
+</ngx-datatable-column>
+
+<ngx-datatable-column name="PRI Created DT"  prop="PRI Created Dt">
+  <ng-template let-row="row" ngx-datatable-cell-template>
+    {{row['PRI Created Dt']}}
+  </ng-template>
+</ngx-datatable-column>
+
+<ngx-datatable-column name="Pool"  prop="Pool">
+  <ng-template let-row="row" ngx-datatable-cell-template>
+    {{row['Pool']}}
+  </ng-template>
+</ngx-datatable-column>
+
+<ngx-datatable-column name="Market"  prop="Market">
+  <ng-template let-row="row" ngx-datatable-cell-template>
+    {{row['Market']}}
+  </ng-template>
+</ngx-datatable-column>
+
+<ngx-datatable-column name="Location"  prop="Location">
+  <ng-template let-row="row" ngx-datatable-cell-template>
+    {{row['Location']}}
+  </ng-template>
+</ngx-datatable-column>
+
+
+<ngx-datatable-column name=" Tot Labor Cost"  prop="Tot Labor Cost">
+  <ng-template let-row="row" ngx-datatable-cell-template>
+    <div class="ion-text-right"> ${{row['Tot Labor Cost']}}</div>
+  </ng-template>
+</ngx-datatable-column>
+
+
+<ngx-datatable-column name="Tot parts Cost"  prop="Tot Parts Cost">
+  <ng-template let-row="row" ngx-datatable-cell-template>
+    <div class="ion-text-right">  ${{row['Tot Parts Cost']}}</div>
+  </ng-template>
+</ngx-datatable-column>
+
+<ngx-datatable-column name="Total Amt"  prop="Total Amount">
+  <ng-template let-row="row" ngx-datatable-cell-template>
+    <div class="ion-text-right"> ${{row['Total Amount']}}</div>
+  </ng-template>
+</ngx-datatable-column>
+
+
+  </ngx-datatable>
+
+
+  <ngx-datatable
+
+  *ngIf="!showdatatable"
+  class="material"
+  [columnMode]="ColumnMode.force"
+  [headerHeight]="50"
+  [footerHeight]="50"
+  [rowHeight]="50"
+  [scrollbarH]="true"
+  [rows]="details_rows"
+  [limit]="10" 
+  [sorts]="[{prop: 'Workorder#', dir: 'desc'}]"
+>
+
+<ngx-datatable-column name="Grade"  prop="Garde" [width]="100">
+  <ng-template let-row="row" ngx-datatable-cell-template>
+    <div class="ion-text-center"> {{row['Garde']}}</div>
+  </ng-template>
+</ngx-datatable-column>
+
+<ngx-datatable-column name="Weight Score"  prop="Line Item Grade" [width]="160">
+  <ng-template let-row="row" ngx-datatable-cell-template>
+    <div class="ion-text-center"> {{row['Line Item Grade']}}</div>
+  </ng-template>
+</ngx-datatable-column>
+
+<ngx-datatable-column name="WO#" [width]="260"  prop="Equipment#"  [frozenLeft]="true" >
+  <ng-template let-row="row"  ngx-datatable-cell-template>
+    {{row['Workorder#']}}
+  </ng-template>
+</ngx-datatable-column>
+
+<ngx-datatable-column name="Equipment#"  prop="Equipment#">
+  <ng-template let-row="row" ngx-datatable-cell-template>
+    {{row['Equipment#']}}
+  </ng-template>
+</ngx-datatable-column>
+
+<ngx-datatable-column name="Vendor"  prop="Vendor" [width]="350">
+  <ng-template let-row="row" ngx-datatable-cell-template>
+    {{row['Vendor']}}
+  </ng-template>
+</ngx-datatable-column>
+
+<ngx-datatable-column name="Invoice Dt"  prop="Invoice Dt">
+  <ng-template let-row="row" ngx-datatable-cell-template>
+    {{row['Invoice Dt']}}
+  </ng-template>
+</ngx-datatable-column>
+
+<ngx-datatable-column name="PRI Status"  prop="PRI Status">
+  <ng-template let-row="row" ngx-datatable-cell-template>
+    {{row['PRI Status']}}
+  </ng-template>
+</ngx-datatable-column>
+
+<ngx-datatable-column name="PRI Created DT"  prop="PRI Created Dt">
+  <ng-template let-row="row" ngx-datatable-cell-template>
+    {{row['PRI Created Dt']}}
+  </ng-template>
+</ngx-datatable-column>
+
+<ngx-datatable-column name="Pool"  prop="Pool">
+  <ng-template let-row="row" ngx-datatable-cell-template>
+    {{row['Pool']}}
+  </ng-template>
+</ngx-datatable-column>
+
+<ngx-datatable-column name="Market"  prop="Market">
+  <ng-template let-row="row" ngx-datatable-cell-template>
+    {{row['Market']}}
+  </ng-template>
+</ngx-datatable-column>
+
+<ngx-datatable-column name="Location"  prop="Location">
+  <ng-template let-row="row" ngx-datatable-cell-template>
+    {{row['Location']}}
+  </ng-template>
+</ngx-datatable-column>
+
+
+<ngx-datatable-column name=" Tot Labor Cost"  prop="ot Labor Cost">
+  <ng-template let-row="row" ngx-datatable-cell-template>
+    <div class="ion-text-right">   $ {{row['Tot Labor Cost']}}</div>
+  </ng-template>
+</ngx-datatable-column>
+
+
+<ngx-datatable-column name="Hours"  prop="Hours" [width]="100">
+  <ng-template let-row="row" ngx-datatable-cell-template>
+    <div class="ion-text-right">   {{row['Hours']}}</div>
+  </ng-template>
+</ngx-datatable-column>
+
+<ngx-datatable-column name="Labor"  prop="Labor" [width]="100">
+  <ng-template let-row="row" ngx-datatable-cell-template>
+    <div class="ion-text-right"> {{row['Labor']}}</div>
+  </ng-template>
+</ngx-datatable-column>
+
+<ngx-datatable-column name="Total Amt"  prop="Total">
+  <ng-template let-row="row" ngx-datatable-cell-template>
+    <div class="ion-text-right">  $ {{row['Total']}}</div>
+  </ng-template>
+</ngx-datatable-column>
+
+
+
+
+
+<ngx-datatable-column name="Line Item Labor"  prop="Line Item Labor" [width]="200">
+  <ng-template let-row="row" ngx-datatable-cell-template>
+    <div class="ion-text-right"> $ {{row['Line Item Labor']}}</div>
+  </ng-template>
+</ngx-datatable-column>
+
+<ngx-datatable-column name="Line item labor cost %"  prop="Line item labor cost %" [width]="250">
+  <ng-template let-row="row" ngx-datatable-cell-template>
+    <div class="ion-text-right">  $ {{row['Line item labor cost %']}}</div>
+  </ng-template>
+</ngx-datatable-column>
+
+  </ngx-datatable>
+
+</div>
+
+</ion-content>
+

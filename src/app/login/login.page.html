@@ -1,0 +1,103 @@
+
+
+<ion-content>
+  
+  <ion-grid>
+
+    <div class="background">
+    
+          <ion-row  >
+              <ion-col class="ion-text-center boxstyle">
+                <br>
+                <i>FlexiVan PRI</i> 
+                 
+              
+              </ion-col>
+          </ion-row>
+     
+    </div>
+     
+    
+      <ion-row>
+        <ion-col>
+          <div class="loginstyle" >
+      <form [formGroup]="loginForm" autocomplete="off" >
+      <ion-row>
+          <ion-col class=" ion-padding-end">
+              <ion-item>
+                <ion-label class="label_text"  position="floating">{{'userid' |  translate}}</ion-label>
+               
+                <ion-input formControlName="user_id" type="text" [(ngModel)]="user_id" (focusout)="changeConnection($event)"  class="login-input-field" placeholder="Enter your user id"></ion-input>
+               
+              </ion-item>
+              
+          </ion-col>
+
+      </ion-row>
+      <ion-row>
+          <ion-col class=" ion-padding-end">
+         
+            <ion-item >
+              <ion-label  class="label_text"  position="floating">{{'password' |  translate}}</ion-label>
+              <ion-input  type="{{ptype}}" formControlName="password"  [(ngModel)]="password"  placeholder="Enter your password" ></ion-input>
+              <div   item-right (click)="showpwd()">
+                 <ion-icon class="create-load-input-icon" name="eye-outline"  *ngIf="showPass" slot="end" ></ion-icon>
+                 <ion-icon class="create-load-input-icon" name="eye-off-outline"  *ngIf="!showPass"   slot="end" ></ion-icon>
+              </div>
+              
+            </ion-item>
+           
+          </ion-col>
+         
+      </ion-row>
+
+      <ion-item no-lines  [hidden]="hd_conncetion">
+          <ion-label  position="floating">Connection Type</ion-label>
+          <ion-select interface="popover"  name="connection"  formControlName="connection"  (ionChange)=changeURL() >
+            <ion-select-option  value=" " >--Select--</ion-select-option>
+            <ion-select-option  value="T" >Test</ion-select-option>
+            <ion-select-option  value="P" >Production</ion-select-option>
+          </ion-select>
+      </ion-item>
+
+
+      <ion-list>
+        <ion-item class="input-item-toggle">
+          <ion-label class="label_text rembermetext" >{{'rememberme' |  translate}}</ion-label>
+          <ion-toggle mode="md" [checked]="checked"    (ionChange)='rememberme_check_status($event)' ></ion-toggle>
+        </ion-item>
+      </ion-list>
+     <br>
+       <div class="ion-padding-start ion-padding-end">
+          <!-- <ion-button type="submit" expand="block" [disabled]="loginForm.invalid" (click)="login()">{{'login' |  translate}}</ion-button> -->
+         <ion-button type="submit" expand="block" [disabled]="loginForm.invalid" class="sigin-button" (click)="checkUser('login')">{{'login' |  translate}}</ion-button>
+          <ion-button  type="submit" expand="block" color="secondary" fill="outline"  style="margin-top: 15px;"  (click)="checkUser('office365')">signin with office 365</ion-button>
+          
+        </div>      
+      
+      </form>
+    </div>
+    </ion-col>
+    </ion-row>
+
+  
+      <br>
+      <ion-row class="ion-text-center">
+        <ion-col class="ion-padding-start ion-padding-end">
+          <div>
+            <span class="forgot" (click)="onClickForgotPwd()" >{{'forgotpassword' |  translate}}</span>
+          </div>
+        </ion-col>
+    </ion-row>
+    <ion-row class="ion-text-center">
+      <ion-col class="ion-padding-start ion-padding-end">
+        <div>
+          <span class="version" >{{'version' | translate}} : {{VersionNumber}}</span>
+          
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+</ion-content>
+

@@ -1,0 +1,105 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-icon name="close-circle-outline" style="font-size: 50px;" (click)="closeModel('close')"></ion-icon>
+    </ion-buttons>
+    <ion-title>Images</ion-title>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <br><br>
+<!-- <ion-row>
+  
+  <ion-col size="4"   >
+    <img  width="250px" height="250px"  *ngIf="image1 != '' "  [src]="imageur2+image1" />
+  </ion-col>
+  <ion-col size="4"  >
+    <img  width="250px" height="250px"  *ngIf="image2 != '' "  [src]="imageur2+image2" />
+  </ion-col>
+  <ion-col size="4"  >
+    <img  width="250px" height="250px"  *ngIf="image3 != '' "  [src]="imageur2+image3" />
+  </ion-col>
+</ion-row> -->
+<!-- <ion-row>
+  <ion-col size="4" *ngFor="let img of imageLists;let i=index;"  >
+      <div class="image_dle" *ngIf="img.url != '' "  > <ion-icon name="close-circle-outline" style="font-size: 50px;" (click)="delete_img_alert(i)"></ion-icon> </div>
+      <img  width="150px" height="150px"  *ngIf="img.url != '' "   [src]="(img.url.indexOf('images') == 0) ? imageur2+img.url : baseurl+img.url" />
+  </ion-col>
+</ion-row> -->
+<ion-row>
+  <ion-col size="6" *ngFor="let img of imageLists;let i=index;"  >
+    <div style="position:relative;">
+      <ion-icon class="image_dle" *ngIf="img.url != '' " name="close-circle-outline"  (click)="delete_img_alert(i)"></ion-icon> 
+      <img  class="upload_img"  *ngIf="img.url != '' "   [src]=" img.url " 
+      (click)="openImage(img.url)"/>
+    </div>
+  </ion-col>
+</ion-row>
+<br><br>
+<ion-row >
+  <ion-col >
+    <div class="ion-text-center">
+      <ion-button size="large" expand="block" class="sigin-button" [disabled]="disable_camera"  (click)="pickFromGallery()">
+        Uplaod Pictures
+        <ion-icon slot="end" name="attach-outline" ></ion-icon>
+      </ion-button>
+    </div>
+   
+  </ion-col>
+  <ion-col >
+    <div class="ion-text-center">
+        <ion-button size="large" expand="block" class="sigin-button" [disabled]="disable_camera"  (click)="captureImage()">
+        Take Photo
+          <ion-icon slot="end" name="camera-outline"></ion-icon>
+        </ion-button>
+    </div>
+  </ion-col>
+
+  <ion-col >
+    <div class="ion-text-center">
+        <ion-button size="large" expand="block"   class="sigin-button" (click)="upload_imgs()">
+        Submit
+          <ion-icon slot="end"  name="save-outline"></ion-icon>
+        </ion-button>
+   </div>
+  </ion-col>
+</ion-row>
+
+</ion-content>
+<!-- <ion-footer class="ion-no-border" >
+  <ion-toolbar>
+    <ion-row >
+      <ion-col >
+        <div class="ion-text-center">
+          <ion-button size="large" expand="block" class="sigin-button" (click)="upload_gallery_pht()">
+            Uplaod Pictures
+            <ion-icon slot="end" name="attach-outline" ></ion-icon>
+           
+          </ion-button>
+        </div>
+       
+      </ion-col>
+      <ion-col >
+        <div class="ion-text-center">
+        <ion-button size="large" expand="block" class="sigin-button" (click)="Captureimage(1)">
+         Take Photo
+          
+          <ion-icon slot="end" name="camera-outline"></ion-icon>
+        </ion-button>
+      </div>
+      </ion-col>
+
+      <ion-col >
+        <div class="ion-text-center">
+        <ion-button size="large" expand="block" class="sigin-button" (click)="upload_imgs()">
+         Submit
+         
+          <ion-icon slot="end"  name="save-outline"></ion-icon>
+        </ion-button>
+      </div>
+      </ion-col>
+    </ion-row>
+  </ion-toolbar>
+</ion-footer> -->

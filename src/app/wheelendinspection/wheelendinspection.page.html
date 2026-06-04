@@ -1,0 +1,132 @@
+<ion-header>
+  <ion-toolbar color="primary" >
+  
+    <ion-buttons slot="start">
+      <ion-back-button  class="button-native"  text="{{ 'back' | translate }}" defaultHref="/tabsModule/tabs/home" ></ion-back-button>
+   </ion-buttons>
+
+    <ion-title mode="ios">
+      {{'wheelendtracking' | translate}} 
+    </ion-title>
+  </ion-toolbar>
+
+</ion-header>
+
+<ion-content class="has-footer">
+  <div>
+    <ion-grid>
+      <ion-row>
+         <ion-col  size-md="6">
+            <ion-button  expand="block" class="sigin-button"  type="button" (click)="changeLayout('O')"> Open</ion-button>
+         </ion-col>
+         <ion-col  size-md="6">
+            <ion-button  expand="block" class="sigin-button"  type="button" (click)="changeLayout('P')"> Pending</ion-button>
+         </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+  <div style=" border-radius: 8px;margin: 10px;" *ngIf="open_div">
+  <ion-grid>
+   <ion-row>
+    <ion-col size="6" style="margin-top: 12px;">
+     <ion-item lines="none" class="checkbox-row">
+        <ion-checkbox mode="md" class="custom-check" [checked]="basicInspection" (ionChange)="selectSingleOption('basic', $event.detail.checked)"></ion-checkbox>
+        <ion-label class="label-lines">Basic<br>Inspection</ion-label>
+      </ion-item>
+    </ion-col>
+
+    <ion-col size="6" style="margin-top: 12px;">
+     <ion-item lines="none" class="checkbox-row">
+      <ion-checkbox mode="md" class="custom-check" [checked]="detailedInspection" (ionChange)="selectSingleOption('detailed', $event.detail.checked)"></ion-checkbox>
+      <ion-label class="label-lines">Detailed<br>Inspection</ion-label>
+     </ion-item>
+    </ion-col>
+  </ion-row>
+<br>
+<br>
+  <ion-row>
+      <ion-col size="9" size-md="9">
+        <ion-item>
+          <ion-label position="floating">Chassis#</ion-label>
+          <ion-input   type="text"  style="text-transform:uppercase"   placeholder="Enter Chassis#"  [(ngModel)]="chassisNumber"
+          
+          (ionInput)="onInputChange($event)"
+          (keydown)="onKeydown($event)"
+          ></ion-input>
+        </ion-item>
+      </ion-col>
+      <ion-col size="3" size-md="3" class="button-col">
+           <ion-button  expand="block" class="sigin-button"  type="button" (click)="submit()">Submit</ion-button>
+      </ion-col>
+  </ion-row> 
+
+  <!-- DISPLAY ONLY SECTION -->
+<ion-row *ngIf="showTireDetails">
+  <ion-col size="12">
+    <ion-item>
+      <ion-label position="floating">Equipment Size</ion-label>
+      <ion-input
+        [value]="equipmentSize"
+        readonly
+        disabled>
+      </ion-input>
+    </ion-item>
+  </ion-col>
+</ion-row>
+
+<ion-row *ngIf="showTireDetails">
+  <ion-col size="12">
+    <ion-item>
+      <ion-label position="floating">Tire Size Code</ion-label>
+      <ion-input
+        [value]="tireSizeCode"
+        readonly
+        disabled>
+      </ion-input>
+    </ion-item>
+  </ion-col>
+</ion-row>
+
+<ion-row *ngIf="showTireDetails">
+  <ion-col size="12">
+    <ion-item>
+      <ion-label position="floating">Tire Type Code</ion-label>
+      <ion-input
+        [value]="tireTypeCode"
+        readonly
+        disabled>
+      </ion-input>
+    </ion-item>
+  </ion-col>
+</ion-row>
+</ion-grid>
+</div>
+
+<div style=" border-radius: 8px;margin: 10px;" *ngIf="pending_div">
+  <ion-text class="pending-title">
+  <h2>Pending Inspection(s)</h2>
+</ion-text>
+   <app-pending-inspections [getInspections]="true"></app-pending-inspections>
+</div>  
+  
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar class="footer-toolbar">
+    <ion-grid>
+      <ion-row>
+        <ion-col size="3">
+          <ion-button expand="block" class="sigin-button" type="button" (click)="exit()">
+            Exit
+          </ion-button>
+        </ion-col>
+        <ion-col size="6"></ion-col>
+        <ion-col size="3">
+          <ion-button expand="block" class="sigin-button" type="button" (click)="submit()">
+            Next
+          </ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-toolbar>
+</ion-footer>

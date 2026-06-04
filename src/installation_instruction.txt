@@ -1,0 +1,53 @@
+1)APP version
+  ---------------------
+  npm install cordova-plugin-app-version 
+  npm install @awesome-cordova-plugins/app-version 
+  npm install @awesome-cordova-plugins/core --save
+  ionic cap sync
+
+2)Diagnostic
+-----------------------
+  npm install cordova.plugins.diagnostic
+  npm install @awesome-cordova-plugins/diagnostic 
+  ionic cap sync
+  
+3)Geo Location
+-----------------------
+  npm install cordova-plugin-geolocation 
+  npm install @awesome-cordova-plugins/geolocation 
+  ionic cap sync
+4)Language Translate
+------------------------
+  npm install @ngx-translate/core --save
+  npm install @ngx-translate/http-loader --save
+
+5)Material Icon
+-------------------------
+  npm install material-icons@latest
+  
+6)Ngx-Datatable
+-------------------------
+  npm install @swimlane/ngx-datatable
+
+7)AGM MAPS
+---------------------------
+  npm install @agm/core --save  
+  npm i @types/googlemaps@3.39.13 --save-dev
+
+8)Date format
+----------------------
+  npm i date-fns
+  
+9)icons link
+----------------------
+  https://marella.me/material-icons/demo/#sharp
+  
+10)camera
+-----------------------
+ npm install @capacitor/camera
+ ionic cap sync
+
+ 11)ionic rating
+ -----------------------
+ npm i ionic-rating-component
+ https://www.npmjs.com/package/ionic-rating-component

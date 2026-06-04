@@ -1,0 +1,155 @@
+<ion-header >
+  <ion-toolbar color="primary" >
+  
+    <ion-buttons style="font-size: 30px;" slot="start">
+      <ion-menu-button class="button-inner"></ion-menu-button>
+    </ion-buttons>
+
+    <ion-title mode="ios">
+      <i>FlexiVan PRI </i> 
+    </ion-title>
+    
+    <ion-buttons slot="end">
+      <ion-chip  class="username_mobile2">
+        <ion-avatar>
+          <img src="assets/imgs/avatar_5.png" />
+        </ion-avatar>
+        <ion-label class="username_sty">{{username}}</ion-label>
+      </ion-chip>
+        <ion-button style="font-size: 30px;" shape="round" size="small" fill="clear" (click)="logout()" >
+          <ion-icon class="button-inner" name="log-out-outline"  style="font-size: x-large" ></ion-icon>
+        </ion-button>
+    </ion-buttons>
+  
+  </ion-toolbar>
+  <!-- <ion-row>
+    <ion-col class="ion-text-left" size="10">
+      <ion-chip >
+        <ion-avatar>
+          <img src="assets/imgs/avatar_6.jpeg" />
+        </ion-avatar>
+        <ion-label class="username_sty">Dinesh kumar</ion-label>
+      </ion-chip>
+    </ion-col>
+  </ion-row> -->
+</ion-header>
+
+<ion-content>
+      <div class="ion-text-end">   
+            <ion-chip class="username_mobile">
+                <ion-avatar>
+                  <img src="assets/imgs/avatar_5.png" />
+                </ion-avatar>
+                <ion-label class="username_sty">{{username}}</ion-label>
+            </ion-chip>
+      </div>
+  <!-- <ion-button  class="ion-padding-start ion-padding-end" class="sigin-button"  (click)="stacked()">STACKED IN-GATE/OUT-GATE</ion-button> -->
+  <!-- <ion-row>
+    <ion-col class="ion-no-padding">
+      <div class="div_style"></div>
+    </ion-col>
+    <ion-col class="ion-no-padding">
+      <div class="div_style_1"></div>
+    </ion-col>
+  </ion-row>
+
+  <ion-row>
+    <ion-col class="ion-no-padding">
+      <div class="div_style"></div>
+    </ion-col>
+    <ion-col class="ion-no-padding">
+      <div class="div_style_1"></div>0
+    </ion-col>
+
+
+  </ion-row> -->
+<br>
+  <ion-row >
+    <ion-col class=" row_style_1   ion-no-padding">
+      <!-- ion-text-uppercase -->
+      <div class="div_style ion-text-center " (click)="gotoSearchWo()">
+        <span class="material-icons icon_style" >content_paste_search</span>
+        
+         <!-- <ion-icon class="icon_style" name="search-outline"></ion-icon> -->
+        <br>
+        {{'searchwo'  |  translate}}
+      </div>
+    </ion-col>
+    <ion-col class="row_style_2   ion-no-padding" (click)="reports()">
+     <div class="div_style ion-text-center">
+        
+      <ion-icon class="icon_style" name="document-text-outline"></ion-icon>
+      <br>
+     {{ 'reports'  |  translate}}
+       
+       </div>
+    </ion-col>
+  </ion-row>
+
+  <ion-row>
+    <ion-col class="row_style_3  ion-no-padding"  (click)="compeltepri()">
+      <div class="div_style ion-text-center">
+        <!-- <ion-icon  class="icon_style" name="print-outline"></ion-icon> -->
+        <!-- <ion-icon  class="icon_style" name="checkmark-done-outline"></ion-icon> -->
+        <ion-icon class="icon_style" name="checkmark-done-circle-outline"></ion-icon>
+        <br>
+       {{'completed'  |  translate}}
+       </div>
+    </ion-col>
+    <ion-col class="row_style_4  ion-no-padding" (click)="pendingpri()" >
+      <div class="div_style ion-text-center">
+        <!-- <ion-icon  class="icon_style" name="file-tray-stacked-outline"></ion-icon> -->
+        <!-- <ion-icon class="icon_style" name="hourglass-outline"></ion-icon> -->
+        <span class="material-icons icon_style"  >pending_actions</span>
+        <br>
+        {{'pending'  |  translate}}
+        <!-- IN/OUT-GATE -->
+       </div>
+    </ion-col>
+
+
+  </ion-row>
+  <ion-row>
+    <ion-col class=" row_style_5  ion-no-padding" (click)="gotoChassisNearMe()">
+      <div class="div_style ion-text-center">
+        <!-- <ion-icon  class="icon_style" name="checkbox-outline"></ion-icon> -->
+        
+        <ion-icon class="icon_style"  name="location-outline"></ion-icon>
+        <br>
+          {{'chassisnearme'  |  translate}}
+       </div>
+    </ion-col>
+    <ion-col class="row_style_4   ion-no-padding"   (click)="gotoInventory()" >
+      <div class="div_style ion-text-center">
+        <span class="material-icons-outlined icon_style" >assignment</span>
+        <!-- <ion-icon class="icon_style"  name="location-outline"></ion-icon> -->
+        <br>
+          {{'chassiscontainermarriage'  |  translate}}
+      </div>
+      
+    </ion-col>
+  </ion-row>
+
+  <ion-row>
+    <ion-col class="row_style_3  ion-no-padding" (click)="gotoSiteAttribute()">
+      <div class="div_style ion-text-center">
+        <span class="material-icons-outlined icon_style" >assignment</span>
+        <!-- <ion-icon class="icon_style"  name="location-outline"></ion-icon> -->
+        <br>
+          {{'attributes'  |  translate}}
+      </div>
+    </ion-col>
+    <ion-col class="row_style_6  ion-no-padding" (click)="gotoWheelEndInspection()">
+      <div class="div_style ion-text-center">
+        <span class="material-icons-outlined icon_style"> donut_large </span>
+        <br>
+          {{'wheelendtracking'  |  translate}}
+      </div>
+    </ion-col>
+    <!-- <ion-col class="row_style_4  ion-no-padding">
+      <div class="div_style"></div>
+    </ion-col> -->
+ </ion-row>
+
+</ion-content>
+

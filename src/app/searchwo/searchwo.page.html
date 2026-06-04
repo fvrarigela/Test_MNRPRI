@@ -1,0 +1,296 @@
+
+
+<ion-header>
+  <ion-toolbar color="primary" >
+  
+    <ion-buttons slot="start">
+      <ion-back-button  class="button-native"  text="{{ 'back' | translate }}" defaultHref="/tabsModule/tabs/home" (click)="backbutton()"></ion-back-button>
+   </ion-buttons>
+
+    <ion-title mode="ios">
+      {{'searchrepairhistory' | translate}} 
+    </ion-title>
+  </ion-toolbar>
+
+</ion-header>
+
+<ion-content>
+  <div style="background-color: #ffff; border-radius: 8px;margin: 10px;">
+  <ion-grid>
+    <form [formGroup]="searchwo_form" autocomplete="off" >
+      <ion-radio-group value="RD"  >
+        
+    
+        <ion-row>
+          <!-- <ion-col  size-md="4"  style="margin-top: 25px;" class="ion-no-padding">
+            <ion-item lines="none">
+              <ion-label>{{'invoicedate' | translate}}</ion-label>
+              <ion-radio  slot="start" mode="md" value="IV"  (click)="radioGroupChange('IV')"></ion-radio>
+            </ion-item>
+          </ion-col> -->
+          <ion-col size-md="4" style="margin-top: 25px;" class="ion-no-padding">
+            <div>
+            <ion-item lines="none">
+              <ion-label>{{'repairdate' | translate}}</ion-label>
+              <ion-radio mode="md"  slot="start" value="RD"  (click)="radioGroupChange('RD')"></ion-radio>
+            </ion-item>
+          </div>
+          </ion-col>
+          <ion-col  size-md="4" >
+            <ion-item>
+              <ion-label position="floating">{{days_type}}</ion-label>
+              <ion-select interface="popover" formControlName="days">
+                <ion-select-option value="5">5</ion-select-option>
+                <ion-select-option value="15">15</ion-select-option>
+                <ion-select-option value="30">30</ion-select-option>
+                <ion-select-option value="60">60</ion-select-option>
+                <ion-select-option value="90">90</ion-select-option>
+              </ion-select>
+           </ion-item>
+          </ion-col>
+        </ion-row>
+    
+       
+      </ion-radio-group>
+    
+    <ion-row>
+      <ion-col size-md="4">
+        <ion-item>
+          <ion-label position="floating">{{'searchby' | translate}} </ion-label>
+          <ion-select interface="popover" (ionChange)='OnChangeSearchBy($event.target.value)' formControlName="select_type">
+            <ion-select-option value="CH">Chassis</ion-select-option>
+            <ion-select-option value="VD">Vendor</ion-select-option>
+            <ion-select-option value="LM">Landmark</ion-select-option>
+            <ion-select-option value="IL">In Gate Location</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </ion-col>
+    
+      <ion-col size-md="6">
+        
+        <ion-item>
+          <ion-label position="floating">{{search_type}}</ion-label>
+          <ion-input  #searchinput type="text"  style="text-transform:uppercase" formControlName="work_order"  placeholder="{{search_type}}" 
+           (keyup)="getfilterworkdata($event)" (keydown)="onKeydown($event)"
+           
+           (ionInput)="onInputChange($event)"></ion-input>
+          <!-- SCAN BUTTON -->
+          <ion-button fill="clear" slot="end" (click)="scanChassis()" title="Scan chassis" style="margin-top: 30px;" [hidden]="scanButtonHidden">
+            <ion-icon name="scan" style="font-size:32px" ></ion-icon>
+          </ion-button>
+        </ion-item>
+
+        <ion-list *ngIf="isDrp_Dwn_Enable" class="load_ft_list" >
+          
+          <ion-item *ngFor="let item of selecttype_filter"  (click)="chooseItem(item)" >
+
+            {{ item['Result Code'] }}
+            
+          </ion-item>
+        
+        </ion-list>
+    
+      </ion-col>
+      <ion-col  size-md="2">
+        <div   style="margin-top: 10px;">
+           <ion-button [disabled]="searchwo_form.invalid" expand="block" class="sigin-button"  type="button" (click)="filterdata(searchwo_form)">Filter</ion-button>
+        </div>
+      </ion-col>
+
+     
+    </ion-row>
+    <!-- <ion-row> -->
+      <!-- <ion-col>
+       
+      </ion-col> -->
+      
+      
+    <!-- </ion-row> -->
+    </form>
+  </ion-grid>
+</div>
+  
+  
+  <!-- <ngx-datatable class="bootstrap" [scrollbarV]="true"
+  [scrollbarH]="true" [columnMode]="'force'"  [rows]="rows"  [headerHeight]="50" [footerHeight]="50"
+  [rowHeight]="50" [limit]="10"  [sorts]="[{prop: 'name', dir: 'desc'}]">
+
+  <ngx-datatable-column name="WO Number" [width]="300" [frozenLeft]="true">
+    <ng-template let-row="row"  ngx-datatable-cell-template>
+      {{row['WO Number']}}
+    </ng-template>
+  </ngx-datatable-column>
+
+  <ngx-datatable-column name="Chassis ID">
+    <ng-template let-row="row" ngx-datatable-cell-template>
+      {{row['Chassis ID']}}
+    </ng-template>
+  </ngx-datatable-column>
+
+  <ngx-datatable-column name="Ingate Loc">
+    <ng-template let-row="row" ngx-datatable-cell-template>
+      {{row['Ingate Loc']}}
+    </ng-template>
+  </ngx-datatable-column>
+
+  <ngx-datatable-column name="Amount">
+    <ng-template let-row="row" ngx-datatable-cell-template>
+      {{row['Amount']}}
+    </ng-template>
+  </ngx-datatable-column>
+
+</ngx-datatable> -->
+<ion-row class="ion-justify-content-end">
+    <ion-col size="auto">
+      <ion-button color="primary" class="add-button"  type="button" (click)="AddNewWorkOrder()">
+        NOWO PRI
+      </ion-button>
+    </ion-col>
+  </ion-row>
+<div  style="background-color: #ffff; border-radius: 8px;margin: 10px;" class="table_coulm">
+   
+<ngx-datatable
+        class="material"
+        [columnMode]="ColumnMode.force"
+        [headerHeight]="50"
+        [footerHeight]="50"
+        [rowHeight]="50"
+        [scrollbarH]="true"
+        [rows]="rows"
+        [limit]="10" 
+        [sorts]="[{prop: 'WO Number', dir: 'desc'}]"
+      >
+
+
+<!-- <div class="table_coulm_668" > -->
+      <ngx-datatable-column name="WO#"  prop="WO Number"   [width]="180"  [frozenLeft]="true">
+        <ng-template let-row="row"   ngx-datatable-cell-template>
+          <a (click)="viewworkorderpage(row['WO Number'],row)">{{row['WO Number']}}</a>
+        </ng-template>
+      </ngx-datatable-column>
+<!-- </div>   -->
+      <ngx-datatable-column name="Chassis#" prop="Chassis ID" [width]="120">
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          {{row['Chassis ID']}}
+        </ng-template>
+      </ngx-datatable-column>
+      <!-- [sortable]="false" -->
+      <ngx-datatable-column name="{{'vendor' | translate}}"     [width]="250"  prop="Vendor">
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          <div>{{row['Vendor']}}</div>
+        </ng-template>
+      </ngx-datatable-column>
+      <ngx-datatable-column name="WO Status"     [width]="150"  prop="WO Status">
+          <ng-template let-row="row" ngx-datatable-cell-template>
+            <div>{{row['WO Status']}}</div>
+          </ng-template>
+        </ngx-datatable-column>
+        <ngx-datatable-column name="Repair Dt"  prop="Repair Dt"  >
+          <ng-template let-row="row" ngx-datatable-cell-template>
+            {{row['Repair Date']}}
+          </ng-template>
+          </ngx-datatable-column>
+      <ngx-datatable-column name="Invoice Dt"  prop="Invoice Dt"  >
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          {{row['Invoice Dt']}}
+        </ng-template>
+        
+      </ngx-datatable-column>
+    
+    
+      <ngx-datatable-column name="Amount"  prop="Amount">
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          <div class="ion-text-right">  ${{row['Amount']}}</div>
+        </ng-template>
+        
+      </ngx-datatable-column>
+
+      
+      <ngx-datatable-column name="In Gate Loc"  [width]="400" prop="Ingate Loc">
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          <div class="textwrap">{{row['Ingate Loc']}}</div> 
+        </ng-template>
+      </ngx-datatable-column>
+
+      <ngx-datatable-column name="Landmark"   [width]="350" prop="Landmark">
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          <div class="textwrap">{{row['Landmark']}}</div> 
+        </ng-template>
+      </ngx-datatable-column>
+      
+      
+     
+</ngx-datatable>
+</div>
+
+<div  style="background-color: #ffff; border-radius: 8px;margin: 10px;" class="table_coulm_668">
+  <ngx-datatable
+      class="material"
+      [columnMode]="ColumnMode.force"
+      [headerHeight]="50"
+      [footerHeight]="50"
+      [rowHeight]="50"
+      [scrollbarH]="true"
+      [rows]="rows"
+      [limit]="10" 
+      [sorts]="[{prop: 'WO Number', dir: 'desc'}]"
+        >
+  <!-- <div class="table_coulm_668" > -->
+        <ngx-datatable-column name="WO#"  prop="WO Number"   [width]="250"  [frozenLeft]="true">
+          <ng-template let-row="row"   ngx-datatable-cell-template>
+            <a (click)="viewworkorderpage(row['WO Number'],row)" style="color:blue;">{{row['WO Number']}}</a>
+          </ng-template>
+        </ngx-datatable-column>
+  <!-- </div>   -->
+        <ngx-datatable-column name="Chassis#" prop="Chassis ID" >
+          <ng-template let-row="row" ngx-datatable-cell-template>
+            {{row['Chassis ID']}}
+          </ng-template>
+        </ngx-datatable-column>
+        <!-- [sortable]="false" -->
+        <ngx-datatable-column name="{{'vendor' | translate}}"     [width]="400"  prop="Vendor">
+          <ng-template let-row="row" ngx-datatable-cell-template>
+            <div>{{row['Vendor']}}</div>
+          </ng-template>
+        </ngx-datatable-column>
+        <ngx-datatable-column name="WO Status"     [width]="150"  prop="WO Status">
+          <ng-template let-row="row" ngx-datatable-cell-template>
+            <div>{{row['WO Status']}}</div>
+          </ng-template>
+        </ngx-datatable-column>
+        <ngx-datatable-column name="Repair Dt"  prop="Repair Dt"  >
+          <ng-template let-row="row" ngx-datatable-cell-template>
+            {{row['Repair Date']}}
+          </ng-template>
+        </ngx-datatable-column>  
+        <ngx-datatable-column name="Invoice Dt"  prop="Invoice Dt"  >
+          <ng-template let-row="row" ngx-datatable-cell-template>
+            {{row['Invoice Dt']}}
+          </ng-template>
+          
+        </ngx-datatable-column>
+      
+      
+        <ngx-datatable-column name="Amount"  prop="Amount">
+          <ng-template let-row="row" ngx-datatable-cell-template>
+            <div class="ion-text-right">  ${{row['Amount']}}</div>
+          </ng-template>
+          
+        </ngx-datatable-column>
+  
+        
+        <ngx-datatable-column name="In Gate Loc"  [width]="400" prop="Ingate Loc">
+          <ng-template let-row="row" ngx-datatable-cell-template>
+            <div class="textwrap">{{row['Ingate Loc']}}</div> 
+          </ng-template>
+        </ngx-datatable-column>
+  
+        <ngx-datatable-column name="Landmark"   [width]="350" prop="Landmark">
+          <ng-template let-row="row" ngx-datatable-cell-template>
+            <div class="textwrap">{{row['Landmark']}}</div> 
+          </ng-template>
+        </ngx-datatable-column>
+       
+  </ngx-datatable>
+  </div>
+</ion-content>

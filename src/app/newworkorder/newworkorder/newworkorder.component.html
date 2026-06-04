@@ -1,0 +1,160 @@
+<ion-header>
+  <ion-toolbar color="primary" >
+  
+    <ion-buttons slot="start">
+      <ion-back-button  class="button-native"  text="{{ 'back' | translate }}" defaultHref="/searchwo" ></ion-back-button>
+   </ion-buttons>
+    <ion-title mode="ios">NO WO PRI</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="has-footer">
+  <div style=" border-radius: 8px;margin: 10px;">
+        <ion-grid>
+            <form [formGroup]="workorder_form" autocomplete="off" >
+            <ion-row>
+                  <ion-col size="9" size-md="9">
+                        <ion-item>
+                            <ion-label position="floating">Chassis#<span class="star">*</span></ion-label>
+                            <ion-input   type="text"  style="text-transform:uppercase"  
+                            placeholder="Enter Chassis#"  formControlName="chassisNumber"
+                            (keydown)="onKeydown($event)"
+                            (ionInput)="onInputChange($event)"
+                            ></ion-input>
+                        </ion-item>
+                      
+                  </ion-col>
+                  <ion-col size="3" size-md="3" class="button-col">
+                      <ion-button  expand="block" class="sigin-button"  type="button" (click)="submit()">Validate</ion-button>
+                  </ion-col>
+            </ion-row> 
+            <div *ngIf="showForm">  
+            <ion-row>
+                <ion-col >
+                  <ion-item>
+                    <ion-label position="floating">Vendor<span class="star">*</span></ion-label>
+
+                    <ionic-selectable
+                        formControlName="vendor"
+                        [items]="vendors"
+                        itemValueField="Code"
+                        itemTextField="Name"
+                        [canSearch]="true"
+                        searchPlaceholder="Search vendor"
+                        (onChange)="onVendorChange($event)">
+                    </ionic-selectable>
+
+                  </ion-item>
+                </ion-col>
+            </ion-row>
+
+            <ion-row>
+                <ion-col >
+                  <ion-item>
+                    <ion-label position="floating">Vendor Location<span class="star">*</span></ion-label>
+
+                    <ionic-selectable
+                        formControlName="vendorLocation"
+                        [items]="vendorlocations"
+                        itemValueField="Code"
+                        itemTextField="Name"
+                        [canSearch]="true"
+                        searchPlaceholder="Search vendor location"
+                        
+                        >
+                    </ionic-selectable>
+<!-- (onChange)="getLocationAddress($event)" -->
+                  </ion-item>
+                </ion-col>
+            </ion-row>
+
+            <ion-row class="form-row">
+                    <ion-col size="12">
+                        <ion-item class="input-with-icon">
+                        <ion-label position="floating">Repair Date<span class="star">*</span></ion-label>
+
+                        <ion-input
+                            readonly
+                            formControlName="current_date"
+                            (click)="openCreatedModal()">
+                        </ion-input>
+
+                        <ion-button
+                            class="input-icon-button"
+                            fill="clear"
+                            size="small"
+                            (click)="openCreatedModal()">
+                            <ion-icon slot="icon-only" name="calendar"></ion-icon>
+                        </ion-button>
+                        </ion-item>
+
+                        <ion-modal
+                        class="shipment-calender"
+                        [isOpen]="isCreatedModalOpen"
+                        mode="md">
+
+                        <ng-template>
+                            <ion-content>
+
+                            <ion-datetime
+                              presentation="date-time"
+                              size="cover"
+                              locale="en-GB"
+                              hour-cycle="h23"
+                              [max]="maxDate"
+                              [(value)]="createdSelectValue"
+                              (ionChange)="changeCreatedDatetime($event)">
+                            </ion-datetime>
+
+                            <ion-buttons class="ion-padding ion-justify-content-end">
+                                <ion-button expand="block" (click)="created_cancel()">Cancel</ion-button>
+                                <ion-button expand="block" (click)="created_select()">Select</ion-button>
+                            </ion-buttons>
+
+                            </ion-content>
+                        </ng-template>
+
+                        </ion-modal>
+                    </ion-col>
+            </ion-row>
+
+
+            <ion-row>
+                <ion-col>
+                    <ion-item>
+                        <ion-label position="floating">Inspection Street Address<span class="star">*</span></ion-label>
+                        <ion-textarea
+                            formControlName="address"
+                            autoGrow="true"
+                            rows="2"
+                            placeholder="Enter inspection street address">
+                        </ion-textarea>
+                   </ion-item>
+                </ion-col>
+            </ion-row>
+          </div>
+       </form>
+      </ion-grid>
+</div>
+
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar class="footer-toolbar">
+    <ion-grid>
+      <ion-row>
+        <ion-col size="3">
+          <ion-button expand="block" class="sigin-button" type="button" (click)="exit()">
+            Exit
+          </ion-button>
+        </ion-col>
+        <ion-col size="6"></ion-col>
+        <ion-col size="3">
+          <ion-button expand="block" class="sigin-button" type="button" (click)="next()">
+            Next
+          </ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-toolbar>
+</ion-footer>

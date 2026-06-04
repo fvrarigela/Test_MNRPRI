@@ -1,0 +1,159 @@
+
+
+<!-- <ion-header >
+  <ion-toolbar color="primary" >
+    <ion-buttons slot="start">
+      <ion-icon name="close-circle-outline" style="font-size: 50px;" (click)="closeModel('close')"></ion-icon>
+    </ion-buttons>
+    <ion-title mode="ios" >
+      {{'inventory' | translate}}
+    </ion-title>
+  </ion-toolbar>
+</ion-header> -->
+<ion-header>
+  <ion-toolbar color="primary" >
+    <ion-buttons slot="start">
+        <ion-back-button  class="button-native"  text="{{ 'back' | translate }}" defaultHref="/tabsModule/tabs/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title mode="ios">
+        {{'chassiscontainermarriage'  |  translate}}
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding"> 
+  <form [formGroup]="invtform" autocomplete="off">
+
+    <ion-row>
+      <ion-col  class="ion-no-padding" size="5">
+
+        <ion-item class="ion-no-padding">
+          <ion-label position="floating"> {{'chassisprefix' | translate}} <span class="red_color">*</span> </ion-label>
+          <ion-input type="text" oninput="this.value = this.value.toUpperCase()" formControlName="chassisprefix"  value=""  maxlength='4' (keyup)='chassisprefixlength()'></ion-input> 
+        
+        </ion-item>
+
+      </ion-col>
+
+      <ion-col  class="ion-no-padding" size="5">
+        <ion-item class="ion-no-padding">
+            <ion-label position="floating">{{'chassisnumber' | translate}} <span class="red_color">*</span></ion-label>
+            <ion-input type="tel"  formControlName="chassisnbr" oninput="this.value = this.value.toUpperCase()" value=""   maxlength='6' #chsid></ion-input> 
+        </ion-item>
+        
+    </ion-col>
+
+      <ion-col  class="ion-no-padding" size="2">
+        <div class="test">
+          <ion-button class="gobtn" size="small" (click)="chassisChecking()">{{'go' | translate}}</ion-button>
+        </div>
+      </ion-col>
+      <ion-label class="error" [hidden]="h_chs_prx_err" >Please enter the complete chassis prefix (4 digits)</ion-label>
+      <span class="error" [hidden]="h_chs_err" >{{err_chassis}}</span>
+      <!-- <div class="error" *ngIf="invtform.controls['chassisnbr'].invalid && (invtform.controls['chassisnbr'].dirty || invtform.controls['chassisnbr'].touched)" >
+        <ion-label class="error_msg_clr labelpadd" color="danger" *ngIf="invtform.get('chassisnbr').hasError('required')">Please Enter Chassis Number</ion-label>
+      </div> -->
+    </ion-row>
+
+    <div [hidden]='hide_div'>
+      
+        <ion-item class="ion-no-padding" >
+            <ion-label position="floating">{{'Chassis Picture' | translate}} (Optional)</ion-label>
+            <ion-input type="text" formControlName="chassisphoto" class="item-font" readonly></ion-input>
+            <div  item-right>
+              <ion-icon color="primary"  name="camera-sharp" class="create-load-input-icon" (click)="takePhoto('CH',1)"></ion-icon>
+            </div>
+            <div  item-right (click)="upload_gallery_pht('CH')">
+              <ion-icon name="attach-outline" class="create-load-input-icon-side"></ion-icon>
+            </div>
+        </ion-item>
+        <div class="error" *ngIf="invtform.controls['chassisphoto'].invalid && (invtform.controls['chassisphoto'].dirty || invtform.controls['chassisphoto'].touched)" >
+          <ion-label class="error_msg_clr labelpadd" color="danger" *ngIf="invtform.get('chassisphoto').hasError('required')">Please Capture The Photo</ion-label>
+        </div>
+
+        <ion-row class="ion-no-padding">
+          <ion-col class="ion-no-padding">
+              <ion-item class="ion-no-padding">
+                <ion-label position="floating" >Container Prefix <span class="red_color">*</span></ion-label>
+                <ion-input type="text" formControlName="containerprefix" oninput="this.value = this.value.toUpperCase()" maxlength='4' #ctrpre (keyup)='containerprefixlength()' ></ion-input>
+              </ion-item>
+              <ion-label class="error" [hidden]="h_ctr_prx_err" class="spncls">Please enter the complete container prefix (4 digits)</ion-label>
+          </ion-col>
+          <ion-col class="ion-no-padding">
+            <ion-item class="ion-no-padding">
+              <ion-label position="floating" >Container Number <span class="red_color">*</span></ion-label>
+              <ion-input type="number"  formControlName="containernbr" oninput="this.value = this.value.toUpperCase()" value=""   maxlength='7' #ctrid (keyup)='containerlength()'></ion-input> 
+            </ion-item>
+            <ion-label class="error" [hidden]="h_container_err" class="spncls">Please enter the complete container number (6 or 7 digits)</ion-label>
+          </ion-col>
+        </ion-row>
+
+    
+        <ion-item class="ion-no-padding" >
+          <ion-label position="floating">{{'Container Picture' | translate}} (Optional)</ion-label>
+          <ion-input type="text" formControlName="containerphoto" class="item-font" readonly></ion-input>
+          <div  item-right>
+            <ion-icon color="primary"  name="camera-sharp" class="create-load-input-icon" (click)="takePhoto('CT',1)"></ion-icon>
+          </div>
+          <div  item-right (click)="upload_gallery_pht('CT')">
+                
+            <ion-icon name="attach-outline" class="create-load-input-icon-side"></ion-icon>
+            
+          </div>
+        </ion-item>
+
+        <ion-label color="error" [hidden]="h_con_img_err" >Please take the picture</ion-label>
+      
+        <!-- <ion-item class="ion-no-padding">
+          <ion-label position="floating">{{'Location' | translate}} <span class="red_color">*</span></ion-label>
+          <ion-select interface="popover" formControlName="location" (ionChange)="changeLocation()">
+            
+            <ion-select-option *ngFor="let loc of locarr;let i=index;" value="{{loc.location_id}}"  >{{loc.location_id}} - {{loc.location_name}}</ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <ion-item class="ion-no-padding">
+          <ion-label position="floating">{{'Mechanic' | translate}} <span class="red_color">*</span></ion-label>
+          <ion-select interface="popover" formControlName="sel_mechanic">
+            <ion-select-option value=" ">select</ion-select-option>
+            <ion-select-option  *ngFor="let mechanic of drp_mechanicdata;let i=index;"    value="{{mechanic.mechanic_name_txt}}" (ionSelect)= "setmechanic(i)">{{mechanic.mechanic_name_txt}}</ion-select-option>
+          </ion-select>
+        </ion-item> -->
+      <ion-item class="ion-no-padding" >
+        <ion-label position="floating">{{'Location' | translate}} </ion-label>
+        <ion-textarea  formControlName="location" class="item-font" [clearOnEdit]="true"></ion-textarea>
+      </ion-item>
+
+        <ion-item class="ion-no-padding" >
+          <ion-label position="floating">{{'Genset ID' | translate}} </ion-label>
+          
+          <ion-input type="text" formControlName="genset_id" class="item-font"></ion-input>
+        </ion-item> 
+
+        <ion-row>
+  
+          <ion-col size="4">
+            <ion-label *ngIf="chasiss_imageURL != '' " >Chassis Image</ion-label>
+              <img  width="250px" height="250px"  *ngIf="chasiss_imageURL != '' "  src='{{chasiss_imageURL}}' />
+            </ion-col>
+            <ion-col size="4">
+              <ion-label *ngIf="container_imageURL != '' " >Container Image</ion-label>
+              <img  width="250px" height="250px"  *ngIf="container_imageURL != '' "  src='{{container_imageURL}}' />
+            </ion-col>
+            <ion-col size="4">
+            </ion-col>
+
+        </ion-row>
+
+        <br><br>
+        <ion-button  class="ion-padding-start ion-padding-end" class="sigin-button" [disabled]="invtform.invalid" (click)="savingFinaldata()" >{{'submit' | translate}}</ion-button>
+    
+
+
+
+    </div>
+
+</form>
+
+
+</ion-content>
